@@ -1,0 +1,974 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>美国高中学习 · U.S. High School Study</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#17202b;--mut:#5b6b7d;--line:#dbe3ec;--blue:#2563eb;--blue2:#1d4ed8;--soft:#eaf1fe;--soft2:#f0f5fb;--ok:#15803d;--okbg:#e8f6ec;--bad:#b91c1c;--badbg:#fdecec;--warn:#b45309;--warnbg:#fdf3e3;--r:14px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select,textarea{font:inherit}button{min-height:40px;cursor:pointer}
+a{color:var(--blue)}
+.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.topin{max-width:1180px;margin:auto;padding:10px 16px 0}
+.brand{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.brand h1{font-size:20px;margin:0;letter-spacing:.2px}.brand h1 span{color:var(--blue);font-size:14px;font-weight:600;margin-left:8px}
+.brand p{margin:2px 0 8px;color:var(--mut);font-size:13px}
+.searchbox{display:flex;gap:8px;flex:1;min-width:220px;max-width:430px}
+input[type=search],input[type=text],select,textarea{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:#fff;color:var(--ink);min-height:42px}
+.searchbox input{flex:1;min-width:0}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:8px 0 10px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;color:var(--mut);font-weight:600}
+nav button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+main{max-width:1180px;margin:auto;padding:20px 16px 70px}
+section.page{display:none}section.page.on{display:block}
+h2{font-size:26px;margin:6px 0 6px;line-height:1.3}h3{font-size:18px;margin:22px 0 10px}h4{margin:0 0 6px;font-size:16px}
+.lead{color:var(--mut);max-width:820px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.card p{margin:6px 0;color:#334155}.small{font-size:13px;color:var(--mut)}.tiny{font-size:12px;color:var(--mut)}
+.tag{display:inline-block;background:var(--soft);color:var(--blue2);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;margin:0 4px 6px 0}
+.tag.g{background:#eef2f7;color:#475569}.tag.o{background:var(--warnbg);color:var(--warn)}.tag.gr{background:var(--okbg);color:var(--ok)}
+.btn{border:1px solid var(--blue);background:var(--blue);color:#fff;border-radius:10px;padding:9px 16px;font-weight:700}
+.btn:hover{background:var(--blue2)}.btn.ghost{background:#fff;color:var(--blue)}.btn.gray{background:#fff;color:#334155;border-color:var(--line)}.btn.sm{padding:6px 12px;min-height:38px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row.between{justify-content:space-between}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.filters input{flex:1;min-width:170px}
+.stat{font-size:30px;font-weight:800;color:var(--blue2);line-height:1.15}
+.bar{height:9px;background:#e5ecf4;border-radius:99px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--blue);border-radius:99px;transition:width .3s}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;word-break:break-word}th{background:var(--soft2);font-size:14px}
+ul{margin:6px 0;padding-left:20px}li{margin:3px 0}
+.hero{background:linear-gradient(135deg,#1e40af,#2563eb 55%,#3b82f6);color:#fff;border-radius:18px;padding:26px 24px;margin-bottom:16px}
+.hero h2{color:#fff;font-size:30px}.hero p{color:#dbeafe;max-width:760px;margin:8px 0 16px}
+.hero .btn{background:#fff;color:var(--blue2);border-color:#fff}.hero .btn.ghost{background:transparent;color:#fff;border-color:#bfdbfe}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:5px 12px;font-size:14px;margin:10px 0}.kv b{color:var(--mut);font-weight:600}
+.diff{color:#f59e0b;letter-spacing:2px;font-size:13px}
+details{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:6px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:42px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:13px 15px;margin:9px 0;color:var(--ink)}
+.opt:hover{border-color:var(--blue)}.opt.right{border-color:var(--ok);background:var(--okbg)}.opt.wrong{border-color:var(--bad);background:var(--badbg)}.opt:disabled{cursor:default;color:var(--ink)}
+.feedback{border-radius:12px;padding:13px 15px;margin:12px 0}.feedback.ok{background:var(--okbg);color:#14532d}.feedback.bad{background:var(--badbg);color:#7f1d1d}
+.flash{perspective:900px;max-width:640px;margin:16px auto}
+.flashin{position:relative;min-height:270px;transition:transform .45s;transform-style:preserve-3d;cursor:pointer}
+.flash.flip .flashin{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;border:1.5px solid var(--line);border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px;text-align:center}
+.face.back{transform:rotateY(180deg);background:var(--soft2)}
+.face .word{font-size:34px;font-weight:800;line-height:1.25;word-break:break-word}.face .zh{font-size:26px;font-weight:700}
+.check{display:flex;gap:11px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:9px;cursor:pointer}
+.check input{width:21px;height:21px;margin-top:3px;flex:0 0 auto;accent-color:var(--blue)}
+.check.done span{color:var(--mut);text-decoration:line-through}
+.dlg{background:var(--soft2);border-radius:12px;padding:12px 14px;margin:10px 0}.dlg p{margin:7px 0}.dlg .en{font-weight:650}.dlg .cn{color:var(--mut);font-size:14px}
+.empty{background:#fff;border:1.5px dashed var(--line);border-radius:var(--r);padding:34px 20px;text-align:center;color:var(--mut)}
+.notice{background:var(--warnbg);border:1px solid #f3d9ae;color:#7c4a03;border-radius:12px;padding:12px 15px;margin:14px 0}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:60;display:none;align-items:flex-end;justify-content:center;padding:0}
+.modal.on{display:flex}.sheet{background:#fff;width:100%;max-width:760px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:22px}
+@media(min-width:700px){.modal{align-items:center;padding:20px}.sheet{border-radius:18px}}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(80px);background:#17202b;color:#fff;padding:11px 20px;border-radius:999px;z-index:80;transition:transform .3s;max-width:92vw;text-align:center;font-size:14px}
+.toast.on{transform:translateX(-50%)}
+footer{max-width:1180px;margin:auto;padding:0 16px 40px;color:var(--mut);font-size:13px}
+@media(max-width:560px){.hero h2{font-size:24px}h2{font-size:22px}.kv{grid-template-columns:88px 1fr}.face .word{font-size:27px}main{padding-top:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+<div class="brand"><div><h1>美国高中学习<span>U.S. HIGH SCHOOL STUDY</span></h1><p>9–12 年级课程 · 边学边练 · 小测 · 美国常识 · 日常英文（中文讲解 + 英文术语）</p></div>
+<div class="searchbox"><input type="search" id="globalSearch" placeholder="全站搜索：课程 / 课时 / 术语 / 场景…" aria-label="全站搜索"><button class="btn" id="globalSearchBtn">搜索</button></div></div>
+<nav id="nav" aria-label="主导航"></nav>
+</div></header>
+<main id="main"></main>
+<footer>说明：美国没有全国统一课表，各州、各学校毕业要求与开课不同，本站按多数学校的常见版本整理，选课前以目标学校 counselor（升学顾问）确认的为准。进度保存在本机浏览器，可在「进度」页导出 JSON 备份。</footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+/* ============ 数据：课程（51 门）字段：名,学科,年级,层级,先修,难度,单元,作业考试,对照,建议 ============ */
+var COURSES=[
+["English 9","English","9","Regular / Honors","无",3,"短篇小说与诗歌；《罗密欧与朱丽叶》入门；段落与五段式 essay；语法与词汇","阅读测验、essay、课堂讨论、presentation","中国语文重文言与阅读理解；这里重英文文学分析与写作","适应期重点：先练段落结构，阅读速度慢慢堆"],
+["English 10","English","10","Regular / Honors","English 9 或 ELL 过渡",3,"世界文学；小说精读；议论文 argumentative essay；研究技能与引用","essay、Socratic seminar 讨论、项目","对应高一语文的阅读量，但全英文","你 10 年级切入的主战场；有 ELL 支持课就上"],
+["English 11 · American Literature","English","11","Regular / Honors","English 10",4,"美国文学：殖民地文献、超验主义、《了不起的盖茨比》、现代小说","分析 essay、research paper、讨论","无直接对应；最吃英文阅读","11 年级成绩被大学重点看，提前读盖茨比梗概"],
+["English 12 · British Literature","English","12","Regular / Honors","English 11",4,"英国文学：莎士比亚、浪漫主义、现代文学；大学写作过渡","essay、毕业项目 senior project","无直接对应","申请季同时上，别让成绩崩"],
+["AP English Language (AP Lang)","English","11-12","AP","English 10，写作较强",5,"非虚构文本修辞分析；议论文；综合写作 synthesis","5 月统考：选择题 + 3 篇限时 essay","无对应；像语文的论述文但限时英文","写作跟上后再选，含金量高"],
+["AP English Literature (AP Lit)","English","12","AP","English 11",5,"小说诗歌戏剧的文学分析；主题与手法","统考：选择题 + 3 篇文学分析 essay","无对应","喜欢读小说再选，别和 AP Lang 同年硬堆"],
+["Algebra I","Math","8-9","Regular / Honors","初中数学",2,"一次函数、方程组、二次函数入门、指数、数据","小测、单元考、作业","约初二–初三代数","你已超过，目标是免修认定"],
+["Geometry","Math","9-10","Regular / Honors","Algebra I",3,"证明 proof、三角形、圆、坐标几何、三角比、体积表面积","证明题、单元考、项目","初三几何（圆、三角比）大半重合","关键坑：别被塞回来重修一年，争取 placement test / credit by exam"],
+["Algebra II","Math","10-11","Regular / Honors","Geometry",3,"函数记号 f(x)、多项式、根式、指数与 log、三角函数入门、数列、复数","小测、单元考、图象题","高一数学大半 + 函数概念升级","你的落点：补 f(x) 记号与英文术语冲 Honors"],
+["Pre-Calculus","Math","11-12","Regular / Honors","Algebra II",4,"单位圆与弧度、三角恒等式、向量、极坐标、极限入门","单元考、图象分析","高一–高二三角与函数","11 年级上它，12 年级接 AP Calculus"],
+["AP Calculus AB","Math","11-12","AP","Pre-Calculus",4,"极限、导数、积分、微分方程入门（大学第一学期）","统考选择 + FRQ 大题","中国高中导数只学皮毛，这里完整","路线终点之一，AB 已够多数专业"],
+["AP Calculus BC","Math","11-12","AP","Pre-Calculus（强）",5,"AB 全部 + 级数、参数与极坐标微积分（大学前两学期）","统考，含 AB 子分数","远超高考范围","Pre-Calc 拿 A 再冲 BC，理工申请加分"],
+["AP Statistics","Math","10-12","AP","Algebra II",3,"数据、概率、抽样、推断 inference、实验设计","统考 + 解释型大题","高中概率统计的英文版","计算不难、解释难；可与微积分并行"],
+["Biology","Science","9-10","Regular / Honors","无",3,"细胞、遗传 DNA、进化、生态、人体系统；大量 lab","实验报告、单元考、术语测验","初中生物 + 高中必修","你的弱项：先背 100 个核心术语再上课"],
+["Chemistry","Science","10-11","Regular / Honors","Algebra I，生物后常见",3,"原子结构、化学键、计量 stoichiometry、反应、酸碱、气体","计算题、lab report","高中化学必修","计算对你不难，术语和报告是关"],
+["Physics","Science","11-12","Regular / Honors","Algebra II + 三角",3,"运动、力、能量、动量、电学、波与光","计算 + 概念解释、lab","高中物理力学电学","你的物理引擎直觉是优势，补英文论证"],
+["AP Biology","Science","11-12","AP","Biology + Chemistry",5,"分子生物、遗传、进化、生态的大学深度","统考选择 + FRQ","远超高中生物","术语量爆炸，英语稳了再选"],
+["AP Chemistry","Science","11-12","AP","Chemistry + Algebra II",5,"平衡、电化学、动力学、热力学","统考计算 + 实验设计题","大学普通化学","化学拿 A 再考虑"],
+["AP Physics 1","Science","10-12","AP","Geometry，同期 Algebra II",4,"运动学、动力学、能量、动量、转动、振动、流体（代数版）","统考重概念与 justification 论证","高中力学 + 转动流体","最适合你：碰撞动量你写过代码"],
+["AP Physics 2","Science","11-12","AP","AP Physics 1 或 Physics",4,"热学、电学、磁学、光学、现代物理（代数版）","统考概念 + 实验题","高中电学光学加深","Physics 1 之后接"],
+["AP Physics C: Mechanics","Science","12","AP","微积分同期或已修",5,"用微积分解力学：转动、振动、万有引力","统考计算型 FRQ","大学物理力学","12 年级微积分跟上再冲"],
+["AP Physics C: E&M","Science","12","AP","C Mechanics + 微积分",5,"电场磁场、电路、电磁感应（微积分版）","统考计算型 FRQ","大学电磁学","理工顶配之一，别硬堆"],
+["AP Environmental Science","Science","10-12","AP","Biology 或 Chemistry 基础",3,"生态系统、污染、能源、气候、可持续","统考 + 数据分析题","地理 + 生物交叉","相对友好的 AP，适合补科学学分"],
+["World History","History","9-10","Regular / Honors","无",3,"古代文明到现代世界：帝国、革命、世界大战、冷战","阅读、DBQ 入门、单元考","高中世界史","阅读量大，先练抓主线"],
+["U.S. History","History","11","Regular / Honors","World History",3,"建国、南北战争、工业化、大萧条、二战、民权运动、现代美国","essay、材料分析、单元考","无对应，需补美国时间线","本站常识页有时间线，先背骨架"],
+["AP U.S. History (APUSH)","History","11","AP","写作与阅读较强",5,"美国史大学深度：原始文献、史学争论","统考：选择 + SAQ + DBQ + LEQ","无对应","出了名的重，英语没稳别选"],
+["Government / Civics","History","12","Regular / Honors","U.S. History",2,"宪法、三权分立、选举、公民权利、州与地方政府","测验、模拟国会/法庭项目","政治课的美国版","毕业常必修，难度不高"],
+["AP U.S. Government (AP Gov)","History","11-12","AP","U.S. History 基础",3,"宪法案例、政治参与、政策制定","统考选择 + FRQ","无对应","相对轻的 AP，可补文科含金量"],
+["Economics","History","12","Regular / Honors","Algebra 基础",2,"供需、市场、宏观指标、个人理财入门","测验、模拟投资项目","经济生活常识版","常与 Government 各上半学期"],
+["AP Economics (Micro/Macro)","History","11-12","AP","Algebra II",4,"微观：市场结构；宏观：GDP、货币财政政策","两门统考，图象题多","大学经济学原理","数学好的人占便宜"],
+["AP World History","History","10","AP","阅读较强",4,"1200 年至今全球史：贸易、帝国、革命、全球化","统考 DBQ/LEQ","高中世界史加深","10 年级常见 AP，别和适应期硬碰"],
+["Psychology","History","10-12","Elective","无",2,"大脑、学习、记忆、人格、心理障碍、社会心理","测验、实验小项目","无对应","受欢迎的选修，术语多但有趣"],
+["AP Psychology","History","10-12","AP","阅读基础",3,"心理学大学入门全覆盖","统考选择 + FRQ 案例分析","无对应","较友好的 AP，背术语为主"],
+["Spanish 1–4 / AP Spanish","Language","9-12","Regular→AP","无（零基础起）",3,"听说读写逐级；AP 含文化比较 essay","口语测验、听力、写作","第二外语","最常见的外语；不想学日语就选它"],
+["Japanese 1–4 / AP Japanese","Language","9-12","Regular→AP","无（零基础起）",3,"五十音、汉字、敬语入门；AP 听说读写综合","口语、听力、写作","第二外语","你的兴趣项：汉字占便宜，接术力口目标"],
+["Chinese 1–4 / AP Chinese","Language","9-12","Regular→AP","分级测试 placement",2,"普通话拼音简体字 + 中国文化；给零基础设计","听说读写测验","母语者降维","母语者会被分级到高阶/AP，含金量低，不如学日语"],
+["French 1–4 / AP French","Language","9-12","Regular→AP","无",3,"听说读写与法语文化","口语听力写作","第二外语","常见程度仅次于西班牙语"],
+["Computer Science 入门","CS","9-10","Elective","无",2,"编程基础、网页、机器人或游戏开发（各校不同）","项目作品","信息技术课","先看学校开什么，别假设"],
+["AP Computer Science Principles (AP CSP)","CS","9-12","AP","无硬性先修",3,"编程、数据、互联网、算法思维、社会影响","统考 + Create 项目作品","信息技术加深","考项目与概念，你的经验正对口"],
+["AP Computer Science A (AP CSA)","CS","10-12","AP","编程基础（Java）",4,"Java、面向对象、数据结构、算法","统考手写代码选择 + FRQ","大学 CS1","要手写代码，补 Java 语法与刷题"],
+["Python → Java 衔接（自学线）","CS","9-12","自学","一点 Python",3,"变量循环函数对照；Java 类型、类与方法、数组 ArrayList","小练习、代码阅读","—","本站课时有对照表，几个月可补"],
+["Visual Art 视觉艺术","Arts","9-12","Elective","无",2,"素描、色彩、构图、艺术史入门","作品集 portfolio","美术课","看过程与作品集，不只看天赋"],
+["Photography / Digital Media 摄影与数字媒体","Arts","9-12","Elective","无",2,"摄影、修图、视频剪辑、平面设计","作品项目","无对应","你剪过片做过封面，这门最适合补艺术学分"],
+["Music 音乐（乐队/合唱/乐理）","Arts","9-12","Elective / AP Theory","视学校",3,"演奏合唱或 AP Music Theory 乐理","演出、测验","音乐课","有乐器基础再选演奏类"],
+["Drama / Theater 戏剧","Arts","9-12","Elective","无",2,"表演、剧本、舞台幕后 tech theater","演出与项目","无对应","幕后技术岗不用上台，适合社恐补学分"],
+["PE 体育","PE","9-12","必修/选修","无",1,"团队运动、体能、游泳（视学校）；按参与度评分","出勤参与、体能测试","体育课","换衣服出勤跟上活动就能过，不看跑多快"],
+["Health 健康","PE","9-10","必修","无",1,"营养、心理健康、急救 CPR、成瘾预防","测验、项目","健康教育","常与 PE 搭配，毕业必修之一"],
+["Business / Marketing 商科","Electives","9-12","Elective","无",2,"创业、营销、会计入门","商业计划项目","无对应","想走商科方向可选"],
+["Engineering / Robotics 工程与机器人","Electives","9-12","Elective","数学基础",3,"设计流程、CAD、机器人竞赛（如 FIRST）","项目与竞赛","通用技术","你的项目经验能直接用上"],
+["Personal Finance 个人理财","Electives","11-12","Elective/必修","无",1,"预算、银行、信用、税务、保险","测验、模拟预算","无对应","很多州已列必修，实用"],
+["Journalism / Yearbook 新闻与年鉴","Electives","9-12","Elective","写作基础",2,"采访写作、排版、年鉴制作","出版物作品","无对应","练英文写作 + 交朋友的好入口"]
+];
+/* ============ 数据：课时（80 个）字段：标题,学科,概念,例题,易错点,术语 ============ */
+var LESSONS=[
+["f(x) 函数记号入门","Math","f(x) 不是 f 乘 x，是「函数 f 在 x 处的值」。中国写 y=2x-1，美国给函数起名 f，写 f(x)=2x-1。","f(x)=2x-1，f(3)=2×3-1=5；g(x)=x²，f(g(2))=f(4)=7（先内后外）。","把 f(x) 当乘法；复合函数顺序反。","function 函数；input 输入；output 输出；evaluate 求值"],
+["定义域与值域 domain / range","Math","domain 是 x 能取的值，range 是 y 能得到的值。分母≠0、根号内≥0 是两大限制。","f(x)=√(x-2)：domain x≥2，range y≥0。","只写 domain 忘 range；不等号方向写反。","domain 定义域；range 值域；restriction 限制"],
+["二次函数顶点式 vertex form","Math","y=a(x-h)²+k，顶点 (h,k)，a>0 开口向上。对称轴 x=h。","y=x²-6x+5=(x-3)²-4，顶点 (3,-4)。","h 符号看反：(x-3)² 的 h 是 +3。","vertex 顶点；parabola 抛物线；axis of symmetry 对称轴"],
+["判别式与复数根","Math","Δ=b²-4ac：Δ>0 两实根，=0 一根，<0 无实根但有复数根 i=√-1。","x²+1=0 的根 x=±i。Algebra II 开始接受复数。","说「无解」就停——美国要写复数根。","discriminant 判别式；complex number 复数；imaginary unit i"],
+["根式方程与增根","Math","两边平方会引入增根 extraneous solution，必须代回验。","√(x+3)=x-3 平方得 x=1 或 6，验后只有 x=6。","不验根直接写两解——你自测答对过，保持。","radical 根式；extraneous 增根的；check 验证"],
+["多项式因式分解","Math","先提公因式，再十字相乘/分组；a²-b²=(a+b)(a-b)。","x²-5x+6=(x-2)(x-3)，根 x=2,3。","符号错；分解完忘求根。","factor 因式分解；polynomial 多项式；zero 零点"],
+["指数规则 exponent rules","Math","同底相乘指数相加，相除相减，幂的幂相乘；x⁰=1，x⁻ⁿ=1/xⁿ。","2³·2⁴=2⁷；(x²)³=x⁶。","把 (x+y)² 写成 x²+y²。","exponent 指数；base 底数；power 幂"],
+["对数 log 入门","Math","log 是指数的逆运算：log₂8=3 因为 2³=8。ln 是以 e 为底。","log₁₀1000=3；解 2ˣ=16 得 x=4。","log(a+b)≠log a+log b。","logarithm 对数；natural log 自然对数；inverse 逆运算"],
+["指数增长与衰减","Math","y=a(1+r)ᵗ 增长，y=a(1-r)ᵗ 衰减；半衰期 half-life 每过一段减半。","100 元年增 5%：3 年后 100×1.05³≈115.8。","把 r 写成 5 而不是 0.05。","growth 增长；decay 衰减；half-life 半衰期"],
+["数列 sequences","Math","等差 arithmetic 每项加常数 d；等比 geometric 每项乘常数 r。","3,7,11,… 第 n 项 3+4(n-1)。","项数从 0 还是 1 数错。","sequence 数列；term 项；common difference 公差"],
+["圆的英文术语（补你的坑）","Math","inscribed angle 圆周角 = 所对弧 central angle 的一半。tangent 切线⊥半径。","弧 100°，圆周角 50°——就是你自测没看懂那题。","inscribed 与 central 混；intercept 是「所对/截取」。","inscribed angle 圆周角；arc 弧；tangent 切线；chord 弦"],
+["三角比与倒数函数","Math","sin=对/斜，cos=邻/斜，tan=对/邻；美国常用 sec=1/cos、csc=1/sin、cot=1/tan。","30-60-90 三角形边比 1:√3:2。","cot 很少单独考；别把 sec/csc 记反。","ratio 比；hypotenuse 斜边；adjacent 邻边；opposite 对边"],
+["单位圆与弧度制（Pre-Calc 门槛）","Math","弧度 radian：180°=π rad。单位圆上点坐标 (cosθ, sinθ)。","sin(5π/6)=1/2；π/3=60°。","角度弧度混算；象限符号错。","unit circle 单位圆；radian 弧度；quadrant 象限"],
+["图象平移与拉伸 transformations","Math","f(x-h) 右移 h，f(x)+k 上移 k，-f(x) 上下翻，f(-x) 左右翻。","y=(x-2)²+3 由 y=x² 右移 2 上移 3。","左右平移符号反着记。","shift 平移；reflect 翻折；stretch 拉伸"],
+["受力图 free-body diagram","Physics","把物体单独画出，所有力画成箭头：重力 mg 向下、支持力 normal 垂直面、摩擦 friction 反运动、拉力 tension 沿绳。","斜面上木块：分解 mg 为沿斜面 mg·sinθ 与垂直 mg·cosθ。","漏画力；把运动方向当力。","force 力；normal force 支持力；friction 摩擦力；tension 拉力"],
+["牛顿第二定律与向量分解","Physics","F=ma 是向量式，先分解 x/y 再列方程。","10N 力 60° 拉 2kg 物体，水平加速度 10·cos60/2=2.5 m/s²。","sin/cos 用反：贴着角的是 cos。","acceleration 加速度；component 分量；net force 合力"],
+["动量与冲量 momentum & impulse","Physics","p=mv；冲量 J=F·Δt=Δp。碰撞中总动量守恒（无外力冲量时）。","你物理引擎里的冲量求解器就是它。弹性碰撞还守恒动能。","把动量守恒和动能守恒混为一谈。","momentum 动量；impulse 冲量；collision 碰撞；conservation 守恒"],
+["能量守恒与功","Physics","W=F·d·cosθ；动能 ½mv²，重力势能 mgh，机械能守恒（无摩擦）。","滑块从 5m 高滑下速度 √(2gh)=10 m/s。","W=Fs 与电功 W=UIt 记混——看单位和场景。","work 功；kinetic energy 动能；potential energy 势能"],
+["运动学图象 slope 与 area","Physics","x-t 图斜率=速度，v-t 图斜率=加速度、面积=位移。美国天天考图。","v-t 三角形面积 ½·4·10=20m 位移。","把图象形状当运动轨迹。","slope 斜率；displacement 位移；velocity 速度"],
+["圆周运动与转动入门","Physics","向心加速度 v²/r 指向圆心；力矩 torque=rF·sinθ。","转弯时摩擦力提供向心力。","以为有向外的「离心力」在受力图上。","centripetal 向心的；torque 力矩；rotation 转动"],
+["电路基础 Ohm 定律","Physics","V=IR；串联电流同、并联电压同；功率 P=VI。","12V 接 4Ω 电阻电流 3A，功率 36W。","串并联公式记反。","voltage 电压；current 电流；resistance 电阻；circuit 电路"],
+["波与光 waves","Physics","v=fλ；反射 reflection、折射 refraction；频率决定音调/颜色。","声速 340m/s、频率 170Hz，波长 2m。","波速与质点速度混。","frequency 频率；wavelength 波长；amplitude 振幅"],
+["细胞结构与线粒体","Biology","mitochondria 线粒体产 ATP（能量货币）；nucleus 细胞核存 DNA；ribosome 核糖体造蛋白质；chloroplast 叶绿体光合作用。","「Powerhouse of the cell」=线粒体，考试原话。","mitochondria 拼写；动植物细胞混。","cell 细胞；mitochondria 线粒体；nucleus 细胞核；protein 蛋白质"],
+["光合作用与呼吸作用","Biology","photosynthesis：6CO₂+6H₂O→C₆H₁₂O₆+6O₂（叶绿体）；cellular respiration 反过来在在线粒体释放能量。","两方程互为逆过程，考试爱对比。","以为植物不呼吸——植物也呼吸。","photosynthesis 光合作用；glucose 葡萄糖；oxygen 氧气"],
+["DNA、基因与蛋白质合成","Biology","DNA→（转录 transcription）→mRNA→（翻译 translation）→蛋白质。gene 基因是 DNA 片段。","碱基配对 A-T、C-G；RNA 里 U 代替 T。","转录翻译顺序反。","gene 基因；DNA 脱氧核糖核酸；trait 性状"],
+["孟德尔遗传 Punnett square","Biology","显性 dominant 大写、隐性 recessive 小写；棋盘法算后代概率。","Aa×Aa 后代显性表型 3/4。","基因型 genotype 与表型 phenotype 混。","dominant 显性；recessive 隐性；allele 等位基因"],
+["进化与自然选择","Biology","natural selection：变异+遗传+选择压力→适者繁殖。不是「用进废退」。","抗生素耐药菌是经典例子。","说生物「为了适应而进化」——变异先随机出现。","evolution 进化；adaptation 适应；species 物种"],
+["生态系统与食物网","Biology","producer 生产者→consumer 消费者→decomposer 分解者；能量每级约传 10%。","草→兔→狐，能量逐级递减。","箭头方向：指向吃它的。","ecosystem 生态系统；predator 捕食者；prey 猎物"],
+["人体系统速览","Biology","循环 circulatory、呼吸 respiratory、消化 digestive、神经 nervous、免疫 immune 五大系统分工合作。","心脏四腔，肺泡 alveoli 换气。","动脉静脉按含氧分——肺动脉是例外。","heart 心脏；lung 肺；blood 血液；immune 免疫"],
+["实验变量与对照","Biology","independent variable 自变量（你改的）、dependent 因变量（你测的）、control 对照组。","测光照对生长：光照是自变量，株高是因变量。","自变量因变量写反，lab report 重灾区。","variable 变量；hypothesis 假设；data 数据；conclusion 结论"],
+["生物术语记忆法","Biology","拆词根：photo=光、synthesis=合成；micro=微小、scope=看。一次认 20 个脸熟比背拼写重要。","mitochondria 先会读会认，拼写慢慢来。","逐字母死背长词。","term 术语；prefix 前缀；root 词根"],
+["生物 lab report 结构","Biology","Title→Hypothesis→Materials→Procedure→Data→Analysis→Conclusion，图要标题+单位。","结论必须回扣假设：supported or not。","只描述数据不分析。","procedure 步骤；analysis 分析；graph 图表"],
+["原子结构与元素周期表","Chemistry","proton 质子定元素，neutron 中子，electron 电子定化学性质；周期表同族性质相似。","碳原子序数 6=6 个质子。","原子序数与质量数混。","atom 原子；element 元素；periodic table 周期表"],
+["化学键 ionic vs covalent","Chemistry","ionic 离子键：金属+非金属转移电子；covalent 共价键：非金属共享电子。","NaCl 离子键，H₂O 共价键。","按「有没有金属」快速判断。","bond 键；ion 离子；molecule 分子"],
+["化学计量 stoichiometry","Chemistry","配平方程式→摩尔比 mole ratio→比例换算，本质是比例运算。","2H₂+O₂→2H₂O，4 mol H₂ 需 2 mol O₂。","忘配平；系数当质量比。","mole 摩尔；ratio 比；equation 方程式；balance 配平"],
+["摩尔与阿伏伽德罗","Chemistry","1 mol=6.022×10²³ 个粒子；摩尔质量 g/mol 查周期表。","18g 水=1 mol。","把 mol 当质量单位。","molar mass 摩尔质量；particle 粒子"],
+["酸碱与 pH","Chemistry","pH<7 酸，=7 中性，>7 碱；每差 1 是 10 倍浓度差。","pH 3 比 pH 5 酸 100 倍。","以为 pH 差 2 只是两倍。","acid 酸；base 碱；neutral 中性"],
+["气体定律与状态","Chemistry","PV=nRT；温度升体积/压强升（条件固定时）。温度必须用开尔文 K。","0°C=273K。","用摄氏度直接代公式。","pressure 压强；volume 体积；temperature 温度"],
+["化学 lab 安全与报告","Chemistry","护目镜 goggles 必戴；酸入水不是水入酸；废液不乱倒。报告同生物结构。","先读 procedure 再动手。","闻气体直接凑近——用手扇闻 waft。","safety 安全；goggles 护目镜；beaker 烧杯"],
+["Essay 五段式结构","English","Introduction（hook+thesis）→3 个 body 段（topic sentence+evidence+analysis）→Conclusion。","thesis 例：Social media harms teens because it disrupts sleep, focus, and self-esteem.（三点对应三段）","只有观点没有证据；thesis 太泛。","thesis 论点；evidence 证据；paragraph 段落；conclusion 结论"],
+["Thesis 句怎么写","English","好 thesis=可争论的观点+理由预告，不是事实陈述。","弱：This essay is about phones. 强：Schools should ban phones because they hurt learning and social skills.","写成问题或纯事实。","claim 主张；argument 论证；counterargument 反方观点"],
+["阅读策略：先问题后文章","English","先扫题目→圈关键词→回原文定位；小说阅读记人物动机 character motivation 与主题 theme。","讨论题先找原文证据再发言。","逐词翻译读完整本——速度跟不上。","theme 主题；character 人物；plot 情节；setting 背景"],
+["文学手法 literary devices","English","metaphor 隐喻、simile 明喻（like/as）、symbolism 象征、irony 反讽、foreshadowing 伏笔。","绿灯在《盖茨比》象征希望与美国梦。","metaphor 与 simile 混。","metaphor 隐喻；simile 明喻；symbol 象征"],
+["修辞三诉求 ethos/pathos/logos","English","AP Lang 核心：ethos 可信度、pathos 情感、logos 逻辑。分析作者怎么说服人。","广告用名人=ethos，用数据=logos。","只说手法不说效果。","rhetoric 修辞；audience 受众；purpose 目的"],
+["引用与 MLA 格式","English","引用原文加引号+括号页码 (Smith 23)，文末 Works Cited。不标=抄袭 plagiarism。","改述 paraphrase 也要标来源。","以为换个说法就不用标。","citation 引用；quote 引文；plagiarism 抄袭"],
+["课堂讨论句型","English","I agree with… because… / I see it differently… / The text says… which shows… 先证据后观点。","发言质量比长度重要。","只说 I think 不给证据。","discussion 讨论；opinion 观点；support 支持"],
+["词汇积累法：词根词缀","English","bio=生命、geo=地球、-ology=学科、un-=不、re-=再。认词根猜生词。","biology=bio+logy 生命之学。","只背中文意思不看例句。","vocabulary 词汇；prefix 前缀；suffix 后缀"],
+["Presentation 结构","English","开场报题→路线图→每页一个观点→结尾总结+提问。眼神看观众不读 PPT。","First… Next… Finally… 做路标。","整页文字照读。","presentation 展示；slide 幻灯片；audience 听众"],
+["改作文 revision 顺序","English","先改结构论证，再改句子，最后拼写语法。Peer review 同伴互评是常规。","大声读出来找别扭句。","只改拼写不改逻辑。","revise 修改；draft 草稿；feedback 反馈"],
+["美国史时间线骨架","History","1776 独立→1861-65 南北战争→1929 大萧条→1941 二战→1960s 民权→2001 9/11。先骨架后细节。","每个年代记一个关键词。","年份全背不理解因果。","independence 独立；civil war 内战；depression 萧条"],
+["DBQ 材料分析法","History","读材料→标作者立场 sourcing→分组归类→用材料证据写论证。APUSH/AP World 核心。","先写 thesis 再挑材料。","把材料抄一遍当分析。","document 文献；source 来源；evidence 证据"],
+["世界史主线：贸易与帝国","History","丝绸之路、大航海、工业革命、殖民与去殖民——用「连接」串全球史。","AP World 从 1200 年讲起。","只记单个国家。","empire 帝国；trade 贸易；revolution 革命"],
+["政府三权分立","History","立法 Congress、行政 President、司法 Supreme Court，checks and balances 制衡。","总统否决 veto，国会可推翻。","把州政府和联邦混。","constitution 宪法；branch 分支；veto 否决"],
+["经济供需图","History","supply 供给线向上，demand 需求线向下，交点 equilibrium 均衡价。","价格升需求量降。","移动曲线与沿曲线移动混。","supply 供给；demand 需求；price 价格；market 市场"],
+["公民权利与修正案","History","Bill of Rights 前十修正案：言论自由、持枪、免于自证其罪等。","第一修正案保护 speech 与 religion。","以为权利无限——学校里有限制。","rights 权利；amendment 修正案；freedom 自由"],
+["历史 essay 因果论证","History","论点+证据+「so what」意义。比较题先列异同表再写。","因果链：事件→原因→影响。","流水账叙述。","cause 原因；effect 影响；compare 比较"],
+["Python 到 Java：变量与类型","CS","Python x=5；Java int x=5; 必须声明类型、句末分号。String 大写 S。","double price=9.99; boolean ok=true;","忘分号；String 写小写。","variable 变量；type 类型；integer 整数"],
+["Python 到 Java：循环与条件","CS","for i in range(5) → for(int i=0;i<5;i++)；if 后大括号，elif→else if。","while 写法两边接近。","== 比较与 = 赋值混（两边都坑）。","loop 循环；condition 条件；branch 分支"],
+["Java 方法与类","CS","一切在 class 里；public static void main 是入口。方法要写返回类型。","public static int add(int a,int b){return a+b;}","把 Python def 直译。","method 方法；class 类；return 返回"],
+["数组与 ArrayList","CS","int[] a=new int[5]; 下标从 0。ArrayList 可变长，add/get/size。","a.length 是属性，list.size() 是方法。","下标越界 off-by-one。","array 数组；index 下标；list 列表"],
+["算法思维与伪代码","CS","先写 pseudocode 伪代码再写代码；AP CSP 重概念：抽象 abstraction、算法效率。","二分查找 binary search 每次砍半。","一上来写代码不理思路。","algorithm 算法；abstraction 抽象；efficiency 效率"],
+["数据与互联网基础","CS","bit/byte、二进制、IP 与 DNS、加密 encryption 概念。AP CSP 常考。","1 byte=8 bits。","把带宽和延迟混。","data 数据；network 网络；security 安全"],
+["调试 debugging 方法","CS","复现→缩小范围→打印变量→二分定位。你指挥 AI 改 bug 的经验就是这套。","先读报错第一行。","乱改一气不记录。","bug 缺陷；debug 调试；error 报错"],
+["手写代码考试技巧（AP CSA）","CS","FRQ 手写：先写框架再填细节，变量名清楚，边界条件想一遍。不能跑代码验证。","循环边界、空数组、返回值先查。","追求炫技写复杂。","exam 考试；boundary 边界；trace 追踪执行"],
+["平假名五十音读法","Japanese","あいうえお a i u e o 起行，目标是见字读音不用想。先读熟再写。","すし sushi 你已经写过。","只认罗马音不认假名。","hiragana 平假名；kana 假名"],
+["片假名与外来语","Japanese","片假名写外来语：ボーカロイド=Vocaloid、セカイ=sekai 世界。术力口出现率极高。","コンピュータ computer。","平片假名混用。","katakana 片假名；loanword 外来语"],
+["歌词高频词第一批","Japanese","君 kimi 你、僕 boku 我、心 kokoro 心、夢 yume 梦、声 koe 声音、空 sora 天空、光 hikari 光、涙 namida 眼泪。","背几十个就能在歌里抓关键词。","先背课本词表——动机先行更重要。","lyrics 歌词；word 单词"],
+["助词骨架 は・が・を・に","Japanese","は 主题、が 主语、を 宾语、に 方向/时间、の 的。歌词省略多，先抓骨架。","君の声が聞きたい=想听你的声音。","逐字直译中文语序。","particle 助词；grammar 语法"],
+["句尾 〜たい・〜ない・〜てる","Japanese","〜たい 想做、〜ない 不、〜てる 正在、〜た 了。歌词句尾信息量最大。","聞きたい 想听、泣いてる 正在哭。","只看名词不动词尾。","verb 动词；ending 词尾"],
+["一首歌的循环学法","Japanese","盲听→看日文歌词跟读→只查不懂的词→跟唱。别逐字翻译整首。","三个月能听懂大意，半年到一年爽听。","一上来全翻译，累到弃坑。","listen 听；sing 唱；repeat 重复"],
+["Arts 选课过关法","Arts/PE","摄影/数字媒体/戏剧幕后 tech theater 都算艺术学分，看过程与作品集。","你剪片做封面就是 digital art 底子。","以为必须会素描。","portfolio 作品集；design 设计；media 媒体"],
+["PE 过关法","Arts/PE","成绩看参与度：换衣服、出勤、跟上活动。校队 tryout 自愿，不参加没人逼。","高尔夫+跑步底子不差。","以为要当体育生。","participation 参与；team 团队；fitness 体能"],
+["Health 健康课要点","Arts/PE","营养、睡眠、心理健康、急救 CPR。测验为主，难度低。","记 food groups 与急救步骤。","当水课完全不听——要毕业学分。","health 健康；nutrition 营养；safety 安全"],
+["社团与活动怎么选","Arts/PE","1-2 个真喜欢的长期做：机器人、象棋、编程、高尔夫。深度>数量。","大学看持续投入与成果。","报十个社团全打酱油。","club 社团；activity 活动；team 队"],
+["Syllabus 课程大纲怎么读","US System","每门课一份 syllabus：评分比例、截止日期、迟交政策、AI 使用边界全在上面。","开学第一周把所有 deadline 记进日历。","等老师催——没人催。","syllabus 大纲；deadline 截止；policy 政策"],
+["GPA 怎么算","US System","A=4 B=3 C=2 D=1 F=0 平均；AP/Honors 加权可到 5.0。每学期都进 transcript。","4 门课 A A B A 未加权=(4+4+3+4)/4=3.75。","以为只看期末——作业小测项目都算。","GPA 平均绩点；grade 成绩；transcript 成绩单"],
+["学术诚信与 AI 边界","US System","引用标注、作业独立完成；AI 能否用每门课 syllabus 写明，踩线后果重。","不确定就先 email 问老师。","把 AI 写的当自己的交。","honesty 诚信；cheating 作弊；cite 引用"],
+["Email 老师的礼仪","US System","主题写清课程+姓名，正文 Dear Mr./Ms. …，问题具体，结尾 Thank you。","24 小时没回再礼貌跟进。","用聊天语气 Hey。","email 邮件；subject 主题；regards 祝好"],
+["Office hours 答疑时间","US System","老师固定答疑时段，带具体问题去。主动求助是加分项不是丢人。","先自己试过再去，带草稿。","不懂硬扛到期末。","office hours 答疑；question 问题；help 帮助"],
+["选课车道与分级测试","US System","placement test 决定进哪条车道；数学链条差一环差一年。争取 credit by exam / double up。","Geometry 重修坑要主动谈。","默默接受慢车道安排。","placement 分级；credit 学分；counselor 顾问"]
+];
+/* ============ 数据：小测题库 字段：学科,难度,题干,正确答案,[干扰项×3],解析 ============ */
+var QUESTIONS=[
+["Math",1,"If f(x) = 2x - 1, what is f(3)?","5",["6","3","7"],"f(3)=2×3-1=5。f(x) 是函数值，不是乘法。"],
+["Math",2,"If f(x)=2x-1 and g(x)=x², what is f(g(2))?","7",["3","9","15"],"g(2)=4，f(4)=2×4-1=7，先内后外。"],
+["Math",1,"What is the vertex of y = x² - 6x + 5?","(3, -4)",["(-3, -4)","(3, 4)","(6, 5)"],"配方 (x-3)²-4，顶点 (3,-4)。"],
+["Math",1,"An inscribed angle intercepts an arc of 100°. The angle measures:","50°",["100°","200°","25°"],"圆周角 inscribed angle = 所对弧的一半。"],
+["Math",2,"Solve √(x+3) = x - 3.","x = 6 only",["x = 1 only","x = 1 and x = 6","No solution"],"平方得 1 或 6，代回验增根，只剩 6。"],
+["Math",3,"What is sin(5π/6)?","1/2",["-1/2","√3/2","-√3/2"],"5π/6=150°，单位圆 y 坐标 1/2。"],
+["Math",1,"What is the domain of f(x) = √(x-2)?","x ≥ 2",["x > 2","x ≥ 0","all real numbers"],"根号内 ≥0，所以 x≥2。"],
+["Math",2,"log₂ 32 = ?","5",["4","6","16"],"2⁵=32。"],
+["Math",1,"Factor x² - 5x + 6.","(x-2)(x-3)",["(x+2)(x+3)","(x-1)(x-6)","(x-5)(x+1)"],"-2 与 -3 之和 -5、之积 6。"],
+["Math",2,"The roots of x² + 1 = 0 are:","x = ±i",["no solution","x = ±1","x = 0"],"Algebra II 接受复数根 i=√-1。"],
+["Math",1,"2³ · 2⁴ = ?","2⁷",["2¹²","4⁷","2¹"],"同底相乘指数相加。"],
+["Math",2,"$100 grows 5% per year. After 1 year:","$105",["$100.5","$150","$95"],"100×1.05=105。"],
+["Math",1,"In a right triangle, sin(θ) = ?","opposite / hypotenuse",["adjacent / hypotenuse","opposite / adjacent","hypotenuse / opposite"],"sin=对边/斜边。"],
+["Math",2,"sec(θ) is the reciprocal of:","cos(θ)",["sin(θ)","tan(θ)","cot(θ)"],"sec=1/cos，csc=1/sin。"],
+["Math",3,"π/3 radians equals:","60°",["30°","90°","120°"],"π rad=180°，π/3=60°。"],
+["Math",2,"y = (x-2)² + 3 is y = x² shifted:","right 2, up 3",["left 2, up 3","right 2, down 3","left 2, down 3"],"f(x-h)+k 右移 h、上移 k。"],
+["Math",1,"Next term: 3, 7, 11, 15, …","19",["17","18","21"],"等差数列公差 4。"],
+["Math",3,"Discriminant of x² + x + 1 is negative, so roots are:","complex (non-real)",["two real","one real","zero"],"Δ<0 无实根，有复数根。"],
+["Physics",1,"A free-body diagram shows:","all forces on one object",["the object's path","only gravity","velocity arrows"],"受力图只画力，不画运动轨迹。"],
+["Physics",1,"F = ma. A 2 kg object accelerates at 3 m/s². Net force:","6 N",["5 N","1.5 N","0.67 N"],"F=2×3=6N。"],
+["Physics",2,"Momentum p = ?","mv",["ma","½mv²","F·d"],"动量 p=mv；½mv² 是动能。"],
+["Physics",2,"In a collision with no external impulse, what is conserved?","total momentum",["total kinetic energy always","each object's velocity","total force"],"动量总守恒；动能只在弹性碰撞守恒。"],
+["Physics",1,"Work W = F·d·cosθ. Unit of work:","joule (J)",["newton (N)","watt (W)","pascal (Pa)"],"功的单位焦耳 J。"],
+["Physics",2,"A ball drops from 5 m (g=10). Speed at ground ≈","10 m/s",["5 m/s","25 m/s","50 m/s"],"v=√(2gh)=√100=10。"],
+["Physics",2,"On a v-t graph, the area under the curve is:","displacement",["acceleration","force","momentum"],"v-t 面积=位移，斜率=加速度。"],
+["Physics",1,"Ohm's law: V = ?","IR",["I/R","R/I","I²R"],"V=IR。"],
+["Physics",1,"12 V across a 4 Ω resistor. Current:","3 A",["48 A","0.33 A","8 A"],"I=V/R=3A。"],
+["Physics",3,"Centripetal acceleration points:","toward the center",["away from center","along velocity","downward always"],"向心加速度指向圆心。"],
+["Physics",2,"Normal force is always:","perpendicular to the surface",["equal to weight","horizontal","along motion"],"支持力垂直于接触面，不一定等于重力。"],
+["Physics",2,"Wave speed v = ?","fλ",["f/λ","λ/f","f+λ"],"v=频率×波长。"],
+["Physics",3,"Torque τ = rF·sinθ is largest when θ =","90°",["0°","45°","180°"],"sin90°=1 力矩最大。"],
+["Physics",1,"Kinetic energy formula:","½mv²",["mv","mgh","F·d"],"动能 ½mv²，mgh 是势能。"],
+["Biology",1,"The powerhouse of the cell is the:","mitochondria",["nucleus","ribosome","cell wall"],"线粒体产 ATP。"],
+["Biology",1,"Photosynthesis happens in the:","chloroplast",["mitochondria","nucleus","vacuole"],"叶绿体光合作用。"],
+["Biology",2,"Photosynthesis equation produces:","glucose and oxygen",["carbon dioxide and water","ATP only","nitrogen"],"6CO₂+6H₂O→葡萄糖+6O₂。"],
+["Biology",1,"DNA base pairing: A pairs with","T",["C","G","U"],"A-T、C-G；RNA 中 U 代 T。"],
+["Biology",2,"Transcription produces:","mRNA",["protein","DNA copy","ribosome"],"转录 DNA→mRNA，翻译 mRNA→蛋白质。"],
+["Biology",2,"Aa × Aa: chance of dominant phenotype?","75%",["25%","50%","100%"],"棋盘法 3/4 显性表型。"],
+["Biology",1,"A dominant allele is written as:","capital letter (A)",["lowercase (a)","number","Greek letter"],"显性大写、隐性小写。"],
+["Biology",2,"Natural selection requires:","variation that can be inherited",["animals trying to adapt","no competition","identical offspring"],"变异+遗传+选择压力。"],
+["Biology",1,"Producers in an ecosystem are:","plants / algae",["herbivores","decomposers","predators"],"生产者自己造食物。"],
+["Biology",2,"Energy passed to the next trophic level is about:","10%",["50%","90%","100%"],"约 10% 传递，其余散失。"],
+["Biology",1,"The organ that pumps blood is the:","heart",["lung","liver","kidney"],"心脏泵血。"],
+["Biology",2,"In an experiment, the variable you change is the:","independent variable",["dependent variable","control","constant result"],"自变量是你改的，因变量是你测的。"],
+["Biology",1,"Ribosomes make:","proteins",["DNA","energy","lipids"],"核糖体合成蛋白质。"],
+["Biology",3,"Antibiotic resistance spreads mainly because:","resistant bacteria survive and reproduce",["bacteria learn","antibiotics create genes on purpose","all bacteria mutate at once"],"自然选择经典例子。"],
+["Biology",2,"Genotype means:","the alleles an organism has",["its appearance","its habitat","its size"],"基因型=等位基因组合，表型=表现。"],
+["Biology",1,"Cellular respiration releases energy from:","glucose",["sunlight directly","water","oxygen alone"],"呼吸作用分解葡萄糖释放能量。"],
+["Chemistry",1,"Atomic number equals number of:","protons",["neutrons","electrons in ion","shells"],"质子数定元素。"],
+["Chemistry",1,"NaCl is held by which bond?","ionic",["covalent","hydrogen only","metallic"],"金属+非金属→离子键。"],
+["Chemistry",2,"Balance: __H₂ + O₂ → __H₂O","2, 2",["1, 1","2, 1","1, 2"],"2H₂+O₂→2H₂O。"],
+["Chemistry",2,"2H₂+O₂→2H₂O. 4 mol H₂ needs how much O₂?","2 mol",["4 mol","1 mol","8 mol"],"摩尔比 2:1。"],
+["Chemistry",1,"1 mole = how many particles?","6.022×10²³",["1000","6.022×10¹⁰","12"],"阿伏伽德罗常数。"],
+["Chemistry",1,"18 g of water is about:","1 mol",["18 mol","0.5 mol","2 mol"],"水摩尔质量 18 g/mol。"],
+["Chemistry",2,"pH 3 vs pH 5: pH 3 is how many times more acidic?","100×",["2×","10×","1000×"],"每差 1 是 10 倍，差 2 是 100 倍。"],
+["Chemistry",1,"pH greater than 7 is:","basic (alkaline)",["acidic","neutral","impossible"],"pH>7 碱性。"],
+["Chemistry",3,"In PV=nRT, temperature must be in:","kelvin",["Celsius","Fahrenheit","degrees"],"气体定律用开尔文。"],
+["Chemistry",1,"0°C equals:","273 K",["0 K","100 K","32 K"],"0°C=273K。"],
+["Chemistry",2,"Electrons determine an atom's:","chemical behavior",["element identity","mass mostly","neutron count"],"化学性质由电子决定。"],
+["Chemistry",1,"In the lab, to smell a chemical safely you:","waft it toward your nose",["put nose over beaker","taste a drop","shake the tube"],"扇闻 waft，不能直接凑近。"],
+["English",1,"A thesis statement should be:","an arguable claim with reasons",["a fact everyone knows","a question","the essay title"],"论点要可争论并预告理由。"],
+["English",1,"Five-paragraph essay structure:","intro, 3 body, conclusion",["intro only","5 conclusions","title, body, bibliography"],"引言+三主体段+结论。"],
+["English",2,"A simile uses:","like or as",["no comparison","only symbols","rhyme"],"明喻带 like/as，隐喻不用。"],
+["English",2,"Ethos appeals to:","credibility",["emotion","logic","humor"],"ethos 可信度，pathos 情感，logos 逻辑。"],
+["English",2,"Pathos appeals to:","emotion",["credibility","statistics","grammar"],"pathos 打动情感。"],
+["English",1,"Plagiarism means:","using others' work without credit",["writing slowly","quoting with citation","paraphrasing with source"],"不标来源用他人成果=抄袭。"],
+["English",2,"Paraphrasing still requires:","a citation",["nothing","quotation marks","permission from author always"],"改述也要标来源。"],
+["English",1,"The theme of a story is:","its central message",["the setting","the first chapter","the author's name"],"主题是核心思想。"],
+["English",3,"Foreshadowing is:","hints about what will happen",["the climax","a flashback only","the ending summary"],"伏笔提前暗示。"],
+["English",2,"A topic sentence:","states the paragraph's main point",["ends the essay","lists references","is always a question"],"主题句领起段落。"],
+["English",1,"Which is a counterargument move?","Some may argue… however…",["In conclusion…","For example…","First of all…"],"先承认反方再回应。"],
+["English",2,"MLA in-text citation looks like:","(Smith 23)",["[Smith, page]","Smith said 23","www.smith.com"],"括号作者+页码。"],
+["English",3,"Irony is when:","the outcome is opposite of expectation",["everything rhymes","a character is happy","the story is long"],"结果与预期相反。"],
+["English",1,"Revision should fix first:","structure and argument",["spelling only","font size","page numbers"],"先结构论证，后拼写。"],
+["English",2,"Evidence in an essay should be followed by:","analysis explaining it",["another quote immediately","the conclusion","a new thesis"],"证据后要分析，不能堆引文。"],
+["English",1,"A hook in an introduction:","grabs the reader's attention",["ends the essay","lists sources","repeats the title"],"开头钩子吸引读者。"],
+["History",1,"U.S. independence was declared in:","1776",["1492","1865","1941"],"1776 独立宣言。"],
+["History",1,"The American Civil War was mainly about:","slavery and union",["tea taxes","oil","the moon race"],"南北战争核心是奴隶制与联邦统一。"],
+["History",2,"The Great Depression began in:","1929",["1914","1945","2008"],"1929 股市崩盘。"],
+["History",1,"The three branches of U.S. government:","legislative, executive, judicial",["federal, state, city","army, navy, air force","president, king, court"],"立法行政司法三权。"],
+["History",2,"Checks and balances means:","branches limit each other's power",["the president rules alone","states have no power","courts write laws"],"制衡防止一权独大。"],
+["History",1,"The Bill of Rights is:","the first ten amendments",["the whole Constitution","a tax law","a war treaty"],"前十条修正案。"],
+["History",2,"First Amendment protects:","speech and religion",["driving","free college","owning land"],"言论与宗教自由。"],
+["History",2,"DBQ stands for:","Document-Based Question",["Daily Bell Quiz","Data Book Question","Debate Before Quiz"],"材料分析论文。"],
+["History",1,"Supply curve slopes:","upward",["downward","flat always","in a circle"],"供给线向上，需求线向下。"],
+["History",2,"Equilibrium price is where:","supply meets demand",["price is highest","government sets it","demand is zero"],"供需交点。"],
+["History",3,"APUSH DBQ first step:","write a thesis, then group documents",["copy all documents","memorize dates","skip sourcing"],"先论点再归类材料。"],
+["History",1,"World War II ended in:","1945",["1918","1939","1960"],"1945 二战结束。"],
+["History",2,"The Civil Rights Movement peaked in the:","1960s",["1770s","1920s","2000s"],"民权运动 1960 年代。"],
+["History",1,"A veto is when the president:","rejects a bill",["signs a bill","writes a bill","judges a case"],"否决法案。"],
+["CS",1,"In Java, declaring an integer:","int x = 5;",["x = 5","integer x := 5","var x == 5"],"Java 要类型+分号。"],
+["CS",1,"Java statement ends with:","semicolon ;",["colon :","period .","comma ,"],"句末分号。"],
+["CS",2,"Python for i in range(5) equals Java:","for(int i=0;i<5;i++)",["for i in 5","loop(5)","for(int i=1;i<=5;i++) only"],"i 从 0 到 4。"],
+["CS",1,"String in Java is spelled:","String (capital S)",["string","str","text"],"String 大写。"],
+["CS",2,"== in Java means:","comparison",["assignment","addition","comment"],"=赋值，==比较。"],
+["CS",2,"Array index starts at:","0",["1","-1","any number"],"下标从 0。"],
+["CS",3,"ArrayList size is obtained by:","list.size()",["list.length","list.count","size(list)"],"ArrayList 用 size() 方法，数组用 length 属性。"],
+["CS",1,"1 byte = ? bits","8",["4","16","1024"],"1 byte=8 bits。"],
+["CS",2,"Binary search works on:","sorted data",["any data","only text","empty lists"],"二分查找需有序。"],
+["CS",1,"Debugging first step:","reproduce and read the error",["rewrite everything","delete the file","ignore warnings"],"先复现、读报错。"],
+["CS",2,"AP CSP Create task is:","a program you create and explain",["a math proof","a group poster only","a typing test"],"自己做程序并讲解。"],
+["CS",3,"AP CSA FRQ is:","handwritten code answers",["multiple choice only","a group project","open internet"],"手写代码大题。"],
+["CS",1,"boolean can be:","true or false",["any number","text","a list"],"布尔只有真假。"],
+["CS",2,"Abstraction means:","hiding detail behind a simpler interface",["making code longer","deleting comments","using more variables"],"抽象隐藏细节。"],
+["Japanese",1,"すし reads as:","sushi",["sashimi","sake","soba"],"す=su し=shi。"],
+["Japanese",1,"ボーカロイド is:","Vocaloid",["computer","karaoke","anime"],"片假名外来语。"],
+["Japanese",1,"君 (kimi) means:","you",["I","heart","dream"],"君=你，僕=我。"],
+["Japanese",1,"心 (kokoro) means:","heart",["voice","sky","light"],"心 kokoro。"],
+["Japanese",2,"夢 (yume) means:","dream",["tear","song","world"],"夢 yume。"],
+["Japanese",2,"声 (koe) means:","voice",["wind","star","night"],"声 koe。"],
+["Japanese",2,"〜たい means:","want to do",["do not","already did","must do"],"聞きたい=想听。"],
+["Japanese",2,"〜ない means:","not / negative",["want to","is doing","did"],"否定形。"],
+["Japanese",3,"君の声が聞きたい means:","I want to hear your voice",["Your voice is loud","I sang your song","You hear my voice"],"君の你的 声が声音 聞きたい想听。"],
+["Japanese",1,"Hiragana is mainly used for:","native Japanese words & grammar",["foreign loanwords only","numbers","Chinese names"],"平假名写本土词与语法。"],
+["Japanese",1,"Katakana is mainly used for:","loanwords",["verbs endings","particles","kanji readings only"],"片假名写外来语。"],
+["Japanese",2,"空 (sora) means:","sky",["sea","mountain","river"],"空 sora。"],
+["US System",1,"A credit (学分) usually means:","passing a year-long course",["one homework","one test","one club meeting"],"一年课通常 1 学分。"],
+["US System",1,"GPA 4.0 scale: A equals:","4 points",["5 points","100 points","1 point"],"A=4 B=3 C=2 D=1。"],
+["US System",2,"Weighted GPA can exceed 4.0 because:","AP/Honors courses add points",["teachers round up","sports count double","attendance adds points"],"AP/Honors 加权。"],
+["US System",1,"A period is:","one class block in the day",["a semester","a lunch break only","a school year"],"一天 6-7 个 period 走班。"],
+["US System",1,"A syllabus tells you:","grading, deadlines, policies",["your locker code","bus routes","lunch menu"],"大纲写评分与截止。"],
+["US System",2,"Office hours are for:","asking the teacher questions",["detention","parent meetings only","sports practice"],"答疑时间。"],
+["US System",1,"A counselor helps with:","course planning & college advising",["cooking lunch","fixing buses","grading exams"],"升学顾问管选课申请。"],
+["US System",2,"AP exam scores range:","1 to 5",["0 to 100","A to F","1 to 10"],"AP 1-5 分，3+ 常可换学分。"],
+["US System",2,"Dual Enrollment means:","college courses counting for both HS & college",["two schools at once for sports","double homework","two counselors"],"双学分。"],
+["US System",3,"Placement test decides:","which level/course you start in",["your lunch seat","your locker","your bus"],"分级测试定车道。"],
+["US System",3,"Credit by exam lets you:","earn credit by passing a test",["skip school","buy grades","avoid all homework"],"考试抵学分。"],
+["US System",1,"Transcript is:","your official grade record",["a bus pass","a club list","a lunch card"],"成绩单。"],
+["US System",2,"SAT/ACT are:","standardized tests, often test-optional now",["required in every state","sports tryouts","AP exams"],"很多大学可选交。"],
+["US System",2,"Extracurricular activities include:","clubs, sports, projects, volunteering",["only homework","sleeping","watching TV"],"课外活动。"],
+["Common Sense",1,"1 mile is about:","1.6 km",["0.6 km","2.5 km","1 km"],"1 英里≈1.6 公里。"],
+["Common Sense",1,"Water freezes at:","32°F",["0°F","32°C","100°F"],"32°F=0°C。"],
+["Common Sense",1,"A typical tip at a U.S. restaurant:","15-20%",["0% always","50%","1%"],"小费 15-20%。"],
+["Common Sense",1,"Emergency number in the U.S.:","911",["110","119","999"],"911 报警急救消防。"],
+["Common Sense",2,"Homecoming is:","a fall school celebration with game & dance",["graduation","first day of school","a science fair"],"秋季返校庆典。"],
+["Common Sense",2,"Prom is:","a formal dance, usually for juniors/seniors",["an exam","a sports final","a club fair"],"毕业舞会。"],
+["Common Sense",1,"Thanksgiving is on:","fourth Thursday of November",["Nov 1","Dec 25","July 4"],"感恩节 11 月第四个周四。"],
+["Common Sense",1,"Independence Day:","July 4",["Jan 1","Oct 31","Nov 11"],"独立日 7 月 4 日。"],
+["Common Sense",2,"1 foot = ? inches","12",["10","16","100"],"1 英尺=12 英寸。"],
+["Common Sense",2,"100°F is about:","38°C",["100°C","20°C","0°C"],"100°F≈37.8°C。"],
+["Common Sense",1,"A locker is used for:","storing books and belongings",["sleeping","cooking","showering"],"储物柜。"],
+["Common Sense",2,"Yearbook is:","a book of school photos & memories",["a textbook","a rule book","a lunch menu"],"年鉴。"],
+["Common Sense",3,"Tornado warning means:","take shelter now",["watch the sky tomorrow","school is closed all week","go outside to film"],"警报=立刻躲避。"],
+["Common Sense",1,"U.S. currency: 1 quarter =","25 cents",["10 cents","5 cents","50 cents"],"quarter=25 美分。"],
+["Daily English",1,"听不懂时礼貌说法:","Sorry, could you say that again, please?",["What?","Speak Chinese.","I no understand."],"礼貌请重复。"],
+["Daily English",1,"课堂提问开头:","Excuse me, I have a question about…",["Hey you, tell me.","Answer me now.","I demand…"],"Excuse me 礼貌开头。"],
+["Daily English",2,"邮件老师称呼:","Dear Ms. Smith,",["Hey Smith,","Yo teacher,","Dear Smith woman,"],"Dear Mr./Ms.+姓。"],
+["Daily English",1,"小组合作提议:","How about we split the work?",["You do everything.","I do nothing.","Work alone."],"提议分工。"],
+["Daily English",2,"请假说法:","I was absent yesterday because I was sick.",["I no come yesterday.","Yesterday I disappear.","Absent me sick."],"absent 缺席。"],
+["Daily English",1,"食堂问座位:","Is this seat taken?",["Sit here I.","Seat mine?","Move away."],"Is this seat taken?"],
+["Daily English",2,"交朋友开场:","Hi, I'm Ryan. Are you in this class too?",["Give me your number now.","You friend me.","Talk."],"自我介绍+共同点。"],
+["Daily English",2,"Presentation 路标词:","First… Next… Finally…",["Um um um…","Whatever…","The end bye."],"路标词帮听众跟上。"],
+["Daily English",3,"Essay 连接句:","In contrast, …",["But but but…","And also also…","So so so…"],"In contrast 表对比。"],
+["Daily English",2,"Lab report 结论句:","The results support our hypothesis.",["We did stuff.","It was fun.","Hypothesis maybe."],"results support hypothesis。"],
+["Daily English",1,"购物问价:","How much is this?",["Money how?","Price me.","Give discount."],"How much is this?"],
+["Daily English",1,"问路:","Excuse me, where is the library?",["Library where go?","Tell library.","I lost, bye."],"Excuse me+where is…"],
+["Daily English",2,"看病:","I have a headache and a fever.",["Head boom hot.","Sick me bad.","Pain everywhere maybe."],"headache 头痛 fever 发烧。"],
+["Daily English",3,"不同意但礼貌:","I see your point, but I think…",["You are wrong.","No way.","Shut up."],"先承认再表达。"],
+["Daily English",2,"请求延期:","Could I have an extension on this assignment?",["Give more time now.","Homework late whatever.","I refuse."],"extension 延期。"],
+["Daily English",1,"感谢老师帮助:","Thank you for your help.",["Thanks bye.","You help good.","OK done."],"完整感谢句。"]
+];
+/* 生成变式题（计算/换算/假名），保证题量与干扰项真实 */
+(function(){
+function add(s,d,q,c,w,e){QUESTIONS.push([s,d,q,c,w,e]);}
+var i,a,b;
+for(i=0;i<10;i++){a=3+i;b=2+i;add("Math",1,"If f(x) = "+a+"x + "+b+", what is f(2)?",String(2*a+b),[String(2*a+b+2),String(a+b),String(2*a-b)],"f(2)="+a+"×2+"+b+"="+(2*a+b)+"。");}
+for(i=0;i<8;i++){a=2+i;add("Math",2,"Solve x² = "+(a*a)+".","x = ±"+a,["x = "+a+" only","x = "+(a*a),"x = ±"+(a+1)],"开方要正负两解 ±"+a+"。");}
+for(i=0;i<6;i++){a=30+15*i;add("Math",1,"An inscribed angle intercepts a "+(2*a)+"° arc. Angle = ?",a+"°",[(2*a)+"°",(a/2)+"°",(a+10)+"°"],"圆周角=所对弧一半。");}
+for(i=0;i<8;i++){a=2+i;b=3+i;add("Physics",1,"A "+a+" kg object accelerates at "+b+" m/s². Net force?",(a*b)+" N",[(a+b)+" N",(a*b+5)+" N",b+" N"],"F=ma="+a+"×"+b+"="+(a*b)+"N。");}
+for(i=0;i<6;i++){a=2*(i+2);add("Physics",2,"A "+a+" V battery across "+(i+2)+" Ω. Current?",(a/(i+2))+" A",[(a*(i+2))+" A",(a+2)+" A","0 A"],"I=V/R="+a+"/"+(i+2)+"="+(a/(i+2))+"A。");}
+for(i=0;i<6;i++){a=(i+1)*2;add("Chemistry",2,"Reaction A→2B. "+a+" mol A makes how much B?",(2*a)+" mol",[a+" mol",(a/2)+" mol",(2*a+2)+" mol"],"摩尔比 1:2。");}
+var conv=[[1,"mile ≈ ? km","1.6 km",["0.6 km","2.6 km","1.0 km"]],[5,"miles ≈ ? km","8 km",["3 km","5 km","13 km"]],[1,"inch ≈ ? cm","2.54 cm",["1 cm","5 cm","0.4 cm"]],[1,"pound (lb) ≈ ? kg","0.45 kg",["1 kg","2.2 kg","0.1 kg"]],[68,"°F ≈ ? °C","20°C",["68°C","10°C","30°C"]],[1,"gallon ≈ ? liters","3.8 L",["1 L","2 L","10 L"]]];
+conv.forEach(function(c){add("Common Sense",2,c[0]+" "+c[1],c[2],c[3],"英制换算常用值，背下来生活方便。");});
+var kana=[["あ","a"],["い","i"],["う","u"],["え","e"],["お","o"],["か","ka"],["き","ki"],["く","ku"],["け","ke"],["こ","ko"],["さ","sa"],["し","shi"],["す","su"],["せ","se"],["そ","so"],["た","ta"],["ち","chi"],["つ","tsu"],["て","te"],["と","to"]];
+kana.forEach(function(k,idx){var w=[kana[(idx+3)%20][1],kana[(idx+7)%20][1],kana[(idx+11)%20][1]];add("Japanese",1,"平假名「"+k[0]+"」读作：",k[1],w,"五十音："+k[0]+"="+k[1]+"。");});
+var vocab=[["mitochondria","线粒体"],["photosynthesis","光合作用"],["hypothesis","假设"],["vertex","顶点"],["momentum","动量"],["thesis","论点"],["syllabus","课程大纲"],["counselor","升学顾问"],["deadline","截止日期"],["evidence","证据"]];
+vocab.forEach(function(v,idx){var w=[vocab[(idx+2)%10][1],vocab[(idx+5)%10][1],vocab[(idx+8)%10][1]];add("Daily English",1,"「"+v[0]+"」的意思是：",v[1],w,v[0]+" = "+v[1]+"。");});
+})();
+/* ============ 数据：术语闪卡（分类: 英=中;…） ============ */
+var TERM_DATA={
+"Math 数学":"function=函数;domain=定义域;range=值域;vertex=顶点;parabola=抛物线;slope=斜率;intercept=截距;equation=方程;inequality=不等式;factor=因式分解;polynomial=多项式;exponent=指数;logarithm=对数;radical=根式;fraction=分数;decimal=小数;percent=百分比;ratio=比;proportion=比例;angle=角;triangle=三角形;circle=圆;radius=半径;diameter=直径;circumference=周长;area=面积;volume=体积;perimeter=周长（多边形）;hypotenuse=斜边;adjacent=邻边;opposite=对边;inscribed angle=圆周角;central angle=圆心角;arc=弧;chord=弦;tangent=切线;parallel=平行;perpendicular=垂直;congruent=全等;similar=相似;proof=证明;theorem=定理;integer=整数;variable=变量;coefficient=系数;constant=常数;sequence=数列;probability=概率;statistics=统计;average=平均数;median=中位数;graph=图象;coordinate=坐标;quadrant=象限;unit circle=单位圆;radian=弧度;derivative=导数;integral=积分;limit=极限",
+"Physics 物理":"force=力;mass=质量;velocity=速度（向量）;acceleration=加速度;momentum=动量;impulse=冲量;friction=摩擦力;gravity=重力;tension=拉力;normal force=支持力;energy=能量;work=功;power=功率;kinetic energy=动能;potential energy=势能;collision=碰撞;torque=力矩;rotation=转动;wave=波;frequency=频率;wavelength=波长;amplitude=振幅;reflection=反射;refraction=折射;voltage=电压;current=电流;resistance=电阻;circuit=电路;charge=电荷;magnet=磁铁;pressure=压强;density=密度;temperature=温度;heat=热量;free-body diagram=受力图;displacement=位移;equilibrium=平衡",
+"Biology 生物":"cell=细胞;mitochondria=线粒体;nucleus=细胞核;ribosome=核糖体;chloroplast=叶绿体;membrane=细胞膜;protein=蛋白质;gene=基因;chromosome=染色体;DNA=脱氧核糖核酸;allele=等位基因;dominant=显性;recessive=隐性;genotype=基因型;phenotype=表型;evolution=进化;natural selection=自然选择;species=物种;ecosystem=生态系统;producer=生产者;consumer=消费者;decomposer=分解者;predator=捕食者;prey=猎物;photosynthesis=光合作用;respiration=呼吸作用;glucose=葡萄糖;oxygen=氧气;carbon dioxide=二氧化碳;organ=器官;tissue=组织;immune=免疫;bacteria=细菌;virus=病毒;hypothesis=假设;variable=变量;experiment=实验;data=数据;conclusion=结论;habitat=栖息地;adaptation=适应;extinct=灭绝的;fossil=化石",
+"Chemistry 化学":"atom=原子;element=元素;periodic table=周期表;proton=质子;neutron=中子;electron=电子;ion=离子;bond=化学键;molecule=分子;compound=化合物;reaction=反应;mole=摩尔;acid=酸;base=碱;neutral=中性;solution=溶液;mixture=混合物;solid=固体;liquid=液体;gas=气体;evaporation=蒸发;condensation=凝结;temperature=温度;pressure=压强;volume=体积;mass=质量;density=密度;flammable=易燃的;toxic=有毒的;beaker=烧杯;goggles=护目镜;balance=配平/天平;formula=化学式",
+"English 英语文学":"thesis=论点;essay=议论文;paragraph=段落;introduction=引言;conclusion=结论;evidence=证据;analysis=分析;argument=论证;counterargument=反方观点;theme=主题;character=人物;plot=情节;setting=背景;conflict=冲突;symbol=象征;metaphor=隐喻;simile=明喻;irony=反讽;foreshadowing=伏笔;narrator=叙述者;author=作者;audience=受众;purpose=目的;rhetoric=修辞;citation=引用;quote=引文;plagiarism=抄袭;draft=草稿;revise=修改;vocabulary=词汇;grammar=语法;presentation=展示;discussion=讨论;opinion=观点;summary=摘要;compare=比较;contrast=对比;cause=原因;effect=影响",
+"History 历史政府":"constitution=宪法;amendment=修正案;rights=权利;freedom=自由;democracy=民主;election=选举;vote=投票;president=总统;congress=国会;court=法院;law=法律;citizen=公民;government=政府;federal=联邦的;state=州;independence=独立;civil war=内战;revolution=革命;empire=帝国;trade=贸易;economy=经济;supply=供给;demand=需求;market=市场;tax=税;budget=预算;document=文献;source=来源;primary source=原始材料;timeline=时间线;century=世纪;decade=十年;ancient=古代的;modern=现代的",
+"CS 计算机":"computer=电脑;program=程序;code=代码;variable=变量;loop=循环;condition=条件;function=函数;array=数组;list=列表;string=字符串;integer=整数;boolean=布尔值;bug=缺陷;debug=调试;error=报错;algorithm=算法;data=数据;network=网络;internet=互联网;website=网站;password=密码;security=安全;file=文件;folder=文件夹;download=下载;upload=上传;keyboard=键盘;screen=屏幕;software=软件;hardware=硬件;project=项目;design=设计;test=测试;user=用户",
+"School 学校生活":"syllabus=课程大纲;deadline=截止日期;assignment=作业;quiz=小测;exam=考试;grade=成绩;GPA=平均绩点;transcript=成绩单;credit=学分;counselor=升学顾问;office hours=答疑时间;period=课时;semester=学期;schedule=课表;locker=储物柜;cafeteria=食堂;library=图书馆;gym=体育馆;club=社团;team=校队;coach=教练;tryout=选拔;homecoming=返校庆典;prom=毕业舞会;yearbook=年鉴;graduation=毕业;absent=缺席;tardy=迟到;detention=留校;principal=校长;teacher=老师;classmate=同学;homeroom=班会教室;textbook=课本;notebook=笔记本;backpack=书包",
+"Daily 日常生活":"breakfast=早餐;lunch=午餐;dinner=晚餐;grocery=食品杂货;receipt=小票;tip=小费;cash=现金;card=银行卡;price=价格;discount=折扣;weather=天气;rain=雨;snow=雪;storm=风暴;tornado=龙卷风;earthquake=地震;emergency=紧急情况;hospital=医院;doctor=医生;headache=头痛;fever=发烧;medicine=药;bus=公交车;subway=地铁;traffic=交通;street=街道;neighborhood=社区;apartment=公寓;house=房子;rent=房租;bill=账单;phone=手机;message=消息;appointment=预约;weekend=周末;holiday=节日;birthday=生日;friend=朋友;family=家人;polite=礼貌的;excuse me=打扰一下;sorry=抱歉;thank you=谢谢;please=请;welcome=欢迎;good luck=祝好运",
+"Japanese 日语":"hiragana=平假名;katakana=片假名;kanji=汉字;lyrics=歌词;君 kimi=你;僕 boku=我;心 kokoro=心;夢 yume=梦;声 koe=声音;空 sora=天空;光 hikari=光;涙 namida=眼泪;世界 sekai=世界;歌 uta=歌;星 hoshi=星星;夜 yoru=夜晚;明日 ashita=明天;今日 kyou=今天;ありがとう=谢谢;すみません=不好意思;お願いします=拜托了;大丈夫=没关系;がんばって=加油"
+};
+var TERMS=[];
+var seenTerm={};Object.keys(TERM_DATA).forEach(function(cat){TERM_DATA[cat].split(";").forEach(function(p){var i=p.lastIndexOf("=");var en=p.slice(0,i);var k=en.toLowerCase();if(seenTerm[k])return;seenTerm[k]=1;TERMS.push({cat:cat,en:en,zh:p.slice(i+1)});});});
+/* ============ 数据：日常英文场景对话（32 组） ============ */
+var DIALOGUES=[
+["课堂提问","听不懂概念时举手问",["Excuse me, could you explain that again?","打扰一下，能再讲一遍吗？"],["Which part is unclear?","哪部分不清楚？"],["The second step. Why do we divide here?","第二步，为什么这里要除？"],["Good question. Watch the units…","好问题，看单位……"],"把第二句换成你真不懂的知识点，朗读三遍。"],
+["听不懂请重复","老师语速太快",["Sorry, could you speak a little slower, please?","不好意思，能说慢一点吗？"],["Of course. Is this better?","当然，这样好些吗？"],["Yes, thank you. I got it now.","好多了，谢谢，我懂了。"],"练习时故意加快再放慢，找到舒服语速。"],
+["确认作业要求","下课前确认 deadline",["When is this assignment due?","这作业什么时候交？"],["Friday at the start of class.","周五上课时交。"],["Do we need to show our work?","需要写步骤吗？"],["Yes, show all steps for full credit.","要，写全步骤才满分。"],"把 Friday 换成 Monday/Tuesday 各读一遍。"],
+["小组合作分工","group project 开工",["How about we split the work into three parts?","我们把工作分三份怎么样？"],["I can do the research.","我可以做资料查找。"],["I'll make the slides.","我做幻灯片。"],["Then I'll present the conclusion.","那我讲结论。"],"想一句你愿意负责的部分英文。"],
+["小组里表达不同意见","礼貌反对",["I see your point, but maybe we should check the data first.","我理解你的意思，但也许先核对数据。"],["That's fair. Let's look.","有道理，看看。"],["You're right, the number is different.","你对，数字不一样。"],"先承认再转折，练习 but 前的停顿。"],
+["Email 老师问问题","课后邮件",["Dear Ms. Johnson, I'm Ryan from Period 3 Algebra II.","Johnson 老师您好，我是第三节 Algebra II 的 Ryan。"],["I have a question about problem 5 on the homework.","我对作业第 5 题有疑问。"],["I tried factoring but got stuck. Could you give me a hint?","我试了因式分解但卡住了，能给个提示吗？"],["Thank you for your time.","感谢您的时间。"],"把科目和题号换成你的真实情况写一封草稿。"],
+["请求作业延期","生病或特殊情况",["Excuse me, could I have an extension on this assignment?","不好意思，这作业能延期吗？"],["What happened?","怎么了？"],["I was sick yesterday. I can finish by Thursday.","我昨天生病了，周四前能交。"],["Okay, Thursday it is.","好，那就周四。"],"记住 extension 是延期这个词。"],
+["Office hours 答疑","带草稿去问",["Hi, thanks for meeting me. I tried this problem but got stuck here.","您好，谢谢见我。这题我试了，卡在这里。"],["Show me your work.","给我看你的步骤。"],["Ah, the sign flips here. Try again.","啊，这里符号要变。再试试。"],["Got it, thank you!","懂了，谢谢！"],"带草稿去是关键动作，记住 show my work。"],
+["食堂找座位","午餐高峰",["Hi, is this seat taken?","你好，这个座位有人吗？"],["No, go ahead.","没人，请坐。"],["Thanks. I'm Ryan, by the way.","谢谢，顺便介绍，我是 Ryan。"],["I'm Alex. Nice to meet you.","我是 Alex，很高兴认识你。"],"by the way 是自然的顺便介绍。"],
+["食堂点餐","排队点餐",["Can I get the chicken sandwich, please?","请给我鸡肉三明治。"],["Anything to drink?","喝点什么吗？"],["Water, please. How much is it?","水，谢谢。多少钱？"],["Five dollars.","五美元。"],"Can I get… 是点餐万能句。"],
+["交朋友：社团","机器人社团初见",["Hi, is this the robotics club?","你好，这是机器人社团吗？"],["Yep! First time here?","对！第一次来？"],["Yeah, I like building things and coding.","是的，我喜欢做东西和编程。"],["Cool, we need programmers.","太好了，我们正缺程序员。"],"准备一句介绍你兴趣的英文。"],
+["交朋友：运动","聊高尔夫",["Do you play any sports?","你玩什么运动吗？"],["I play golf on weekends.","我周末打高尔夫。"],["Nice! Our school has a golf team.","不错！我们学校有高尔夫队。"],["Really? When are tryouts?","真的吗？什么时候选拔？"],"tryouts 选拔，这个词记牢。"],
+["请假说明","病愈回校",["I was absent yesterday because I had a fever.","我昨天缺席是因为发烧。"],["Hope you feel better. Here's what you missed.","希望你好些了。这是你错过的内容。"],["Thank you. When is the make-up quiz?","谢谢，补测什么时候？"],["Tomorrow after school.","明天下午放学后。"],"make-up 是补做/补测。"],
+["去校医室","身体不舒服",["Excuse me, I don't feel well. Can I go to the nurse?","不好意思，我不舒服，能去校医室吗？"],["What's wrong?","怎么了？"],["I have a headache and feel dizzy.","我头痛还有点晕。"],["Take the pass and go.","拿通行证去吧。"],"nurse 校医，pass 通行证。"],
+["看医生","诊所描述症状",["I have had a cough for three days.","我咳嗽三天了。"],["Any fever?","发烧吗？"],["A little, last night.","有一点，昨晚。"],["Take this medicine twice a day.","这药一天吃两次。"],"twice a day 一天两次。"],
+["购物结账","商店买东西",["How much is this notebook?","这个笔记本多少钱？"],["Three ninety-nine.","三美元九十九分。"],["Can I pay by card?","能刷卡吗？"],["Sure. Here's your receipt.","可以，这是小票。"],"价格读法 three ninety-nine 练熟。"],
+["问路","找图书馆",["Excuse me, where is the library?","打扰一下，图书馆在哪？"],["Go straight and turn left at the gym.","直走，在体育馆左转。"],["Is it far?","远吗？"],["Two minutes.","两分钟。"],"go straight / turn left 方向词。"],
+["坐公交","问司机站点",["Does this bus go to the high school?","这公交到高中吗？"],["Yes, get off at the third stop.","到，第三站下。"],["Thank you. How much is the fare?","谢谢，票价多少？"],["One dollar fifty.","一美元五十。"],"get off 下车，fare 票价。"],
+["Presentation 开场","上台展示",["Good morning. Today I'll talk about momentum in collisions.","早上好，今天我讲碰撞中的动量。"],["First, a quick example from a game engine.","先看一个游戏引擎的例子。"],["Next, the formula. Finally, a demo.","然后公式，最后演示。"],["Thank you. Any questions?","谢谢，有问题吗？"],"用你的项目做题材练开场。"],
+["课堂讨论发言","Socratic seminar",["I agree with Maya because the text says…","我同意 Maya，因为原文说……"],["Can you show us the line?","能给我们看那句吗？"],["Page 42, the second paragraph.","42 页第二段。"],["That changes my view a bit.","这让我观点有点变了。"],"发言带页码证据最有力。"],
+["Lab 实验分工","化学实验课",["I'll measure the water. Can you record the data?","我量水，你记录数据好吗？"],["Sure. Goggles on first.","好，先戴护目镜。"],["Temperature is 25 degrees.","温度 25 度。"],["Got it. Let's repeat the trial.","记下了，再做一次试验。"],"trial 是试验次数。"],
+["Lab report 结论","写实验结论",["Our results support the hypothesis.","我们的结果支持假设。"],["The data shows temperature increased with time.","数据显示温度随时间升高。"],["One error was heat loss to the air.","一个误差是热量散失到空气。"],"结论三件套：支持假设+数据+误差。"],
+["Essay 连接句","写作衔接",["In contrast, the second character chooses to stay.","相比之下，第二个角色选择留下。"],["For example, in chapter three…","例如第三章……"],["As a result, the town changes completely.","结果小镇完全变了。"],["In conclusion, the author shows…","总之，作者展现了……"],"四个连接词各造一句。"],
+["借东西","向同学借笔",["Excuse me, do you have an extra pencil?","不好意思，你有多余的铅笔吗？"],["Sure, here you go.","有，给你。"],["Thanks, I'll give it back after class.","谢谢，下课还你。"],"extra 是多余的。"],
+["道歉与补救","撞到人/迟到",["Sorry I'm late. The bus was delayed.","抱歉迟到了，公交晚点。"],["It's okay. Take a seat.","没事，坐下吧。"],["It won't happen again.","不会再发生了。"],"delayed 晚点。"],
+["邀请同学","周末活动",["We're playing basketball on Saturday. Want to join?","我们周六打篮球，要来吗？"],["Sounds fun. What time?","听起来不错，几点？"],["Three at the school court.","三点，学校球场。"],["See you there.","到时见。"],"Want to join? 邀请句。"],
+["拒绝邀请","礼貌拒绝",["Thanks for inviting me, but I have a family thing.","谢谢邀请，但我家里有事。"],["No worries. Next time.","没事，下次。"],["Definitely.","一定。"],"family thing 是万能婉拒。"],
+["谈天气","small talk 闲聊",["It's freezing today.","今天冻死人了。"],["I know, right? Snow is coming tonight.","是啊，今晚要下雪。"],["Hope school starts late tomorrow.","希望明天晚点上学。"],"I know, right? 附和神句。"],
+["谈周末","周一闲聊",["How was your weekend?","周末怎么样？"],["Pretty good. I played golf and coded a bit.","挺好，打了高尔夫写了点代码。"],["Nice. I just slept.","不错，我就睡了。"],"How was your weekend? 周一必问。"],
+["求助找教室","开学第一周",["Excuse me, I'm new here. Where is Room 204?","不好意思，我是新来的，204 教室在哪？"],["Second floor, next to the library.","二楼，图书馆旁边。"],["Thank you so much.","太感谢了。"],["No problem. Good luck!","不客气，祝好运！"],"I'm new here 一说，大家都会帮你。"],
+["和 counselor 谈选课","关键对话",["Hi, I just moved here for 10th grade. Can we check my credits?","您好，我刚转来读 10 年级，能核对我的学分吗？"],["Of course. What math did you finish?","当然，你数学学完什么了？"],["Quadratic functions, circles, and trig ratios. Could I take a placement test for Algebra II?","二次函数、圆和三角比。我能参加 Algebra II 分级测试吗？"],["Let's schedule it this week.","这周安排。"],"这组对话背下来，开学真用得上。"],
+["谈 AI 使用边界","问老师规则",["Excuse me, are we allowed to use AI for brainstorming on this essay?","不好意思，这篇 essay 能用 AI 头脑风暴吗？"],["Brainstorming yes, but the writing must be yours.","可以头脑风暴，但写作必须自己写。"],["Understood. I'll cite any sources I use.","明白，我会标注用到的来源。"],"不确定就先问，永远正确。"]
+];
+/* ============ 数据：美国知识体系卡片 ============ */
+var SYSTEM_CARDS=[
+["毕业学分总览","毕业一般要 22–26 学分：English 4 年、Math 3–4 年、Science 3 年、Social Studies 3 年、外语 2–3 年、Arts 1 年、PE/Health 1–2 年，其余选修。各州各校不同，以学校 handbook 为准。"],
+["GPA 未加权 vs 加权","未加权 A=4 满分 4.0；加权给 Honors/AP 加点，可到 5.0 左右。大学两个都看：未加权看成绩，加权看敢不敢选难课。"],
+["成绩单 transcript","每学期成绩汇总成 transcript，大学申请直接调取。没有一考定终身，但每个学期都算数，10 年级适应期成绩也会在上面。"],
+["难度层级 Regular/Honors/AP","同一门课分层：Regular 标准、Honors 更深更快、AP 大学一年级难度 5 月统考 1–5 分。选课难度本身就是申请信号。"],
+["IB 与 Dual Enrollment","IB 是整套国际文凭体系（部分学校）；Dual Enrollment 直接去社区大学上课，成绩同时算高中与大学学分。"],
+["走班与 period","没有固定班级，一天 6–7 节 period，每节换教室换同学。课间 passing period 只有几分钟，认路是第一周大事。"],
+["Syllabus 是合同","每门课大纲写明评分比例、截止、迟交与 AI 政策。错过 deadline 通常没人提醒，开学把全部记进日历。"],
+["Counselor 升学顾问","选课、学分认定、大学申请都找 counselor。10 年级切入第一件事就是约他对三年课表。"],
+["Office hours 与求助文化","主动去答疑、发邮件问问题被视为认真，不是丢人。带具体问题和草稿去，效果最好。"],
+["学术诚信与 AI 边界","抄袭、代写、考试作弊后果重（零分、记录、影响申请）。AI 能否用看每门 syllabus，不确定先问老师并标注来源。"],
+["SAT / ACT","标准化考试，满分 1600（SAT）。现在很多大学 test-optional 可选交，但好成绩仍加分。11 年级准备为主。"],
+["大学申请时间线","11 年级下选校+考 SAT，12 年级秋交申请（早申 11 月、常规 1 月），春天出结果，5 月 1 日前定校。"],
+["申请材料组合","GPA+选课难度、SAT/ACT、essay 文书、推荐信、课外活动。看的是组合与故事线，不是单分数。"],
+["课外活动怎么选","1–2 个长期深耕（机器人/象棋/编程/高尔夫）胜过十个打酱油。持续、成果、领导力是关键词。"],
+["推荐信","11 年级老师最常写。平时课堂参与、office hours 露脸，老师才写得出具体细节。提前一个月礼貌请求。"],
+["学分转换 credit evaluation","中国初中成绩单交学校认定哪些 9 年级必修可抵、哪些要补（Health/PE 常要补）。带英文翻译件。"],
+["Placement test 分级测试","数学外语常有分级测试决定起点。数学测进 Algebra II 是你的目标，Honors 需补术语记号。"],
+["避免慢车道三招","①争取 placement test；②credit by exam 考试抵学分（如 Geometry）；③double up 同年双修两门数学。链条课差一环差一年。"],
+["10 年级选课策略","第一学期 AP 0–1 门保 GPA；English 有 ELL 就上；数学按分级冲 Algebra II；外语选日语；选修选真喜欢的计算机/数字媒体。"],
+["三年节奏","10 年级适应+保 GPA+进社团；11 年级发力 AP 加量+SAT；12 年级秋申请、成绩别崩。11 年级是最重要的一年。"],
+["成绩构成","小测、作业、项目、实验、参与都算分，期末只占一部分。平时分丢了很难靠期末补回。"],
+["迟交与补交政策","late work 扣分规则写在 syllabus，有的课迟交直接零分。生病请假要主动问 make-up 安排。"],
+["家长会与成绩查询","学校有在线系统（如 PowerSchool/Canvas）查成绩作业。自己先盯，别等家长会才发现。"],
+["转学与暑期课","暑期可修课跳级或补学分（summer school），但费用与认可度先问 counselor。"]
+];
+/* ============ 数据：美国常识卡片 ============ */
+var COMMON_CARDS=[
+["学校一天长什么样","早 7:30–8:30 到校（各校不同），6–7 节课，午餐 30 分钟左右，下午 3 点放学，之后社团/运动。校车 bus 或家长接送常见。"],
+["Locker 与书包","储物柜放书外套，课间换书。密码锁 combination lock 提前练，别第一周卡在走廊。"],
+["Lunch 食堂","自带或买学校餐，刷卡/账户付费。找座位先问 Is this seat taken?，和社团同学坐最自然。"],
+["Clubs 社团","开学有 club fair 社团招新。机器人、象棋、编程、辩论、年鉴……选 1–2 个长期参加。"],
+["Sports seasons 运动季","秋：橄榄球/足球/排球；冬：篮球/摔跤/游泳；春：棒球/田径/高尔夫（视州）。校队要 tryout 选拔。"],
+["Homecoming 与 Prom","Homecoming 秋季返校庆典（球赛+舞会）；Prom 春季正式舞会以 11–12 年级为主。穿着正式，提前约同伴或和朋友组队去都行。"],
+["Yearbook 年鉴","全年照片与回忆的书，学生团队制作。买不买自愿，拍照日 picture day 别缺席。"],
+["地理：州与地区","50 个州。东北（纽约/波士顿）、中西部（芝加哥）、南部（德州/佛州）、西部（加州/华盛顿）。时区 6 个本土常用 4 个：Eastern/Central/Mountain/Pacific。"],
+["政府与公民常识","总统四年一届，国会分参议院 Senate（每州 2 人）与众议院 House。最高法院 9 名大法官。18 岁可投票。"],
+["历史时间线速记","1776 独立→1787 宪法→1861–65 南北战争→1929 大萧条→1941 珍珠港→1969 登月→2001 9/11。"],
+["主要节日","感恩节（11 月第四个周四）、圣诞 12/25、新年 1/1、独立日 7/4、万圣节 10/31、情人节 2/14、母亲节 5 月第二个周日。"],
+["英制单位速换","1 mile≈1.6km，1 foot=12 inch≈30cm，1 lb≈0.45kg，1 gallon≈3.8L，32°F=0°C，68°F=20°C，100°F≈38°C。"],
+["货币与小费","硬币 penny 1¢、nickel 5¢、dime 10¢、quarter 25¢。餐厅小费 15–20%，外卖/咖啡可少些。标价通常不含税，结账加 sales tax。"],
+["交通规则要点","靠右行驶，校车停下亮红灯时双向都要停。16 岁左右可考驾照（各州不同）。过马路用 crosswalk 看信号。"],
+["天气与灾害","中西部龙卷风季、南部飓风季、西部山火与地震。tornado warning 立刻进地下室/内室远离窗；watch 是警戒。"],
+["安全与 911","紧急打 911 说清地点与情况。学校有 fire drill 消防演习与 lockdown 演习，听老师指挥别乱跑。"],
+["年龄规则","18 岁成年可投票签合同；21 岁才能买酒；开车 16 岁左右；打工年龄各州规定（常 14–16 岁起有限工时）。"],
+["社交礼仪","见面握手或挥手，eye contact 眼神交流显自信。small talk 聊天气周末。排队、让座、说 please/thank you/excuse me 是基本盘。"],
+["体育文化","橄榄球 NFL、篮球 NBA、棒球 MLB 是三大职业联赛；大学橄榄球/篮球在很多地区比职业还热。高中周五晚橄榄球赛是社区活动。"],
+["饮食常识","汉堡披萨意面墨西哥菜都很常见，学校食堂有沙拉吧。素食 vegetarian、过敏 allergy 要提前说清。"],
+["时区与夏令时","3 月第二个周日时钟拨快 1 小时，11 月第一个周日拨回。约时间说清时区 ET/CT/MT/PT。"],
+["学校着装 dress code","多数公立学校无校服但有 dress code：不能太暴露、不能有冒犯图案。体育课换运动服。"],
+["手机政策","各校不同：有的上课收进手机袋，有的全天禁用。开学先看 handbook，别第一天被没收。"],
+["多元与尊重","同学背景多样，宗教、饮食、节日习惯不同。好奇可以问，嘲笑不行；名字读法不确定就礼貌确认。"]
+];
+/* ============ 数据：适应期计划清单 ============ */
+var PLAN=[
+["出发前（现在到开学）",["补 f(x) 记号与数学英文术语（本站 Math 课时）","背 Biology 核心术语 100 个（闪卡 Biology 类）","练 essay 五段式，写 3 篇短文","五十音读熟，开始歌词循环法","准备成绩单英文翻译件，列学分认定问题清单","练 email 老师与 counselor 对话（日常英文页）","了解目标学校 handbook：dress code、手机政策、毕业要求"]],
+["第一周",["认路：每节课教室、locker、食堂、校医室","把所有 syllabus 的 deadline 记进日历","约 counselor 对学分与三年课表，谈 placement test","参加 club fair，选 1–2 个社团","每门课主动和老师打招呼，问清 AI 使用规则"]],
+["第一学期",["AP 控制在 0–1 门，先保 GPA","English 阅读每天 20 分钟，积累生词本","Biology 术语随课复习，lab report 按结构写","Arts 选摄影/数字媒体或戏剧幕后","PE 换衣服出勤跟上活动，不缺勤","Java 基础补完，能手写循环与数组","交 2–3 个能一起吃午饭的朋友"]],
+["10 年级全年",["Algebra II 拿稳，争取 Honors 或为 Pre-Calc 打底","日语 Japanese 1 跟上，歌词能听懂大意","社团做出一个成果（比赛/项目/演出）","寒暑假读一本英文小说"]],
+["11 年级（发力年）",["Pre-Calculus + AP Physics 1 或 AP CSP/CSA","AP 逐步加量，5 月统考","SAT/ACT 备考并考试","和 2 位老师建立关系，为推荐信铺垫","课外活动深化，争取领导角色"]],
+["12 年级（申请年）",["AP Calculus AB/BC 收尾数学链","秋天交大学申请，essay 提前打磨","成绩不崩，毕业学分逐项核对","春天定校，办入学手续"]]
+];
+/* ============ 云同步配置（集中定义，部署后只改这一处） ============ */
+var API_BASE = "https://us-high-school-learning-api.xieyuke2026.workers.dev";
+/* ============ 状态与持久化（local-first） ============ */
+var LS_KEY="us-high-school-study.v1";
+function defaultState(){return{schemaVersion:1,updatedAt:Date.now(),doneLessons:{},courseFav:{},quizHistory:[],wrong:{},stats:{},mastered:{},favTerms:{},practiced:{},checklist:{},settings:{},sync:{code:"",version:0,lastSyncAt:0,status:"未连接"}};}
+var S;
+try{S=JSON.parse(localStorage.getItem(LS_KEY))||defaultState();}catch(e){S=defaultState();}
+if(!S.sync)S.sync=defaultState().sync;
+var saveTimer=null,pushTimer=null,conflictPending=false;
+function save(silent){
+  S.updatedAt=Date.now();
+  try{localStorage.setItem(LS_KEY,JSON.stringify(S));}catch(e){toast("本地保存失败：浏览器存储空间不足");}
+  if(!silent)schedulePush();
+}
+function progressData(){var d=JSON.parse(JSON.stringify(S));delete d.sync;return d;}
+function validData(d){return d&&typeof d==="object"&&d.schemaVersion===1&&typeof d.doneLessons==="object"&&Array.isArray(d.quizHistory);}
+function applyData(d){var sync=S.sync;S=Object.assign(defaultState(),d);S.sync=sync;save(true);render();}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("on");},2600);}
+function openModal(html){document.getElementById("sheet").innerHTML=html;document.getElementById("modal").classList.add("on");}
+function closeModal(){document.getElementById("modal").classList.remove("on");}
+document.getElementById("modal").addEventListener("click",function(e){if(e.target===this)closeModal();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal();});
+/* ============ 云同步客户端 ============ */
+function apiFetch(path,opts){
+  opts=opts||{};var ctrl=("AbortController" in window)?new AbortController():null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort();},9000):null;
+  var headers={"Content-Type":"application/json"};
+  if(S.sync.code)headers["X-Sync-Code"]=S.sync.code;
+  return fetch(API_BASE+path,{method:opts.method||"GET",headers:headers,body:opts.body?JSON.stringify(opts.body):undefined,signal:ctrl?ctrl.signal:undefined})
+  .then(function(r){if(timer)clearTimeout(timer);return r.json().catch(function(){return{};}).then(function(j){return{status:r.status,body:j};});})
+  .catch(function(e){if(timer)clearTimeout(timer);throw new Error("连不上同步服务器（可能没网或后端还没部署），本地学习不受影响。");});
+}
+function setSyncStatus(t){S.sync.status=t;save(true);var el=document.getElementById("syncStatus");if(el)el.textContent=t;}
+function schedulePush(){if(!S.sync.code||conflictPending)return;clearTimeout(pushTimer);pushTimer=setTimeout(function(){pushSync(false);},2500);}
+function pushSync(manual){
+  if(!S.sync.code)return;
+  var data=progressData();var size=JSON.stringify(data).length;
+  if(size>900000){setSyncStatus("进度数据太大（"+Math.round(size/1024)+"KB），已暂停同步");return;}
+  if(!validData(data)){setSyncStatus("本地数据结构异常，已暂停同步");return;}
+  setSyncStatus("同步中…");
+  apiFetch("/sync/push",{method:"POST",body:{baseVersion:S.sync.version,deviceName:navigator.platform||"device",data:data}}).then(function(r){
+    if(r.status===200){S.sync.version=r.body.version;S.sync.lastSyncAt=Date.now();setSyncStatus("已同步 "+new Date().toLocaleTimeString());if(manual)toast("同步成功");}
+    else if(r.status===409){showConflict(r.body);}
+    else setSyncStatus("同步失败（"+r.status+"），可点立即同步重试");
+    save(true);if(page==="progress")render();
+  }).catch(function(e){setSyncStatus(e.message);if(page==="progress")render();});
+}
+function pullSync(manual){
+  if(!S.sync.code)return;
+  setSyncStatus("拉取中…");
+  apiFetch("/sync/pull",{method:"POST",body:{}}).then(function(r){
+    if(r.status!==200){setSyncStatus("拉取失败（"+r.status+"），同步码可能不对");if(page==="progress")render();return;}
+    var cloud=r.body;
+    if(!cloud.data){pushSync(manual);return;}
+    var localDirty=S.updatedAt>(S.sync.lastSyncAt||0)+1000&&S.sync.version!==0;
+    var same=JSON.stringify(progressData())===JSON.stringify(cloud.data);
+    if(cloud.version===S.sync.version){setSyncStatus("已是最新");if(localDirty)pushSync(manual);}
+    else if(localDirty&&!same){showConflict(cloud);}
+    else{S.sync.version=cloud.version;S.sync.lastSyncAt=Date.now();applyData(cloud.data);setSyncStatus("已从云端更新");toast("已拉取云端进度");}
+    save(true);if(page==="progress")render();
+  }).catch(function(e){setSyncStatus(e.message);if(page==="progress")render();});
+}
+var pendingCloud=null;
+function showConflict(cloud){
+  conflictPending=true;pendingCloud=cloud;
+  openModal("<h3>发现同步冲突</h3><p>本地和云端都有更新，内容不一样。选一个保留，另一个会被覆盖——不会自动替你决定。</p>"+
+  "<p class='small'>云端版本 v"+esc(cloud.version)+"，更新于 "+esc(cloud.updatedAt?new Date(cloud.updatedAt).toLocaleString():"未知")+"<br>本地更新于 "+esc(new Date(S.updatedAt).toLocaleString())+"</p>"+
+  "<div class='row'><button class='btn' onclick='resolveConflict(\"cloud\")'>用云端覆盖本地</button>"+
+  "<button class='btn ghost' onclick='resolveConflict(\"local\")'>用本地覆盖云端</button>"+
+  "<button class='btn gray' onclick='resolveConflict(\"cancel\")'>取消（稍后再说）</button></div>");
+}
+function resolveConflict(which){
+  closeModal();conflictPending=false;
+  if(which==="cloud"&&pendingCloud&&pendingCloud.data){S.sync.version=pendingCloud.version;S.sync.lastSyncAt=Date.now();applyData(pendingCloud.data);setSyncStatus("已用云端覆盖本地");toast("已使用云端进度");}
+  else if(which==="local"&&pendingCloud){S.sync.version=pendingCloud.version;save(true);pushSync(true);}
+  else setSyncStatus("有冲突待处理，点立即同步可再选");
+  pendingCloud=null;if(page==="progress")render();
+}
+function createSync(){
+  setSyncStatus("创建同步码中…");
+  apiFetch("/sync/create",{method:"POST",body:{deviceName:navigator.platform||"device"}}).then(function(r){
+    if(r.status!==200||!r.body.syncCode){setSyncStatus("创建失败（"+r.status+"），后端可能还没部署");render();return;}
+    S.sync.code=r.body.syncCode;S.sync.version=r.body.version||0;save(true);toast("同步码已创建，请复制保存");pushSync(true);render();
+  }).catch(function(e){setSyncStatus(e.message);render();});
+}
+function connectSync(){
+  var code=document.getElementById("syncCodeInput").value.trim();
+  if(!code){toast("先输入同步码");return;}
+  S.sync.code=code;S.sync.version=0;S.sync.lastSyncAt=0;save(true);
+  /* 连接已有码：云端有数据且本地也有进度时走冲突弹窗 */
+  apiFetch("/sync/pull",{method:"POST",body:{}}).then(function(r){
+    if(r.status!==200){setSyncStatus("连接失败（"+r.status+"），检查同步码");render();return;}
+    if(!r.body.data){pushSync(true);render();return;}
+    var hasLocal=Object.keys(S.doneLessons).length||S.quizHistory.length;
+    if(hasLocal&&JSON.stringify(progressData())!==JSON.stringify(r.body.data)){showConflict(r.body);}
+    else{S.sync.version=r.body.version;S.sync.lastSyncAt=Date.now();applyData(r.body.data);setSyncStatus("已连接并拉取云端进度");}
+    render();
+  }).catch(function(e){setSyncStatus(e.message);render();});
+}
+function disconnectSync(){S.sync={code:"",version:0,lastSyncAt:0,status:"未连接"};save(true);toast("已断开同步，本地进度保留");render();}
+function copySyncCode(){
+  var code=S.sync.code;if(!code)return;
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(code).then(function(){toast("同步码已复制，别分享给任何人");},function(){toast("复制失败，请长按手动复制");});
+  else toast("请长按同步码手动复制");
+}
+/* ============ 导航与渲染框架 ============ */
+var PAGES=[["home","首页"],["courses","课程全图"],["lessons","边学边练"],["quiz","小测"],["system","美国体系"],["common","美国常识"],["english","日常英文"],["cards","术语闪卡"],["plan","适应计划"],["progress","进度与同步"]];
+var page="home";
+function go(p){page=p;location.hash=p;render();window.scrollTo(0,0);}
+function renderNav(){
+  document.getElementById("nav").innerHTML=PAGES.map(function(p){return "<button class='"+(page===p[0]?"on":"")+"' onclick=\"go('"+p[0]+"')\">"+p[1]+"</button>";}).join("");
+}
+function render(){renderNav();var m=document.getElementById("main");m.innerHTML=VIEWS[page]();if(page==="cards")initCards();}
+function pct(a,b){return b?Math.round(a/b*100):0;}
+function bar(p){return "<div class='bar'><i style='width:"+p+"%'></i></div>";}
+function subjectStats(){
+  var subs={};QUESTIONS.forEach(function(q){subs[q[0]]=subs[q[0]]||{right:0,total:0};});
+  Object.keys(S.stats).forEach(function(k){if(subs[k])subs[k]=S.stats[k];});
+  return subs;
+}
+/* ============ 视图 ============ */
+var VIEWS={};
+VIEWS.home=function(){
+  var done=Object.keys(S.doneLessons).length;
+  var wrongN=Object.keys(S.wrong).length;
+  var mastered=Object.keys(S.mastered).length;
+  var last=S.quizHistory[S.quizHistory.length-1];
+  var subs=subjectStats();
+  var planTotal=0,planDone=0;PLAN.forEach(function(g){g[1].forEach(function(it){planTotal++;if(S.checklist[it])planDone++;});});
+  var totalPct=pct(done+mastered+planDone,LESSONS.length+TERMS.length+planTotal);
+  var h="<div class='hero'><h2>从 10 年级切入美国高中，一步步来</h2><p>9–12 年级 "+COURSES.length+" 门课程全图、"+LESSONS.length+" 个课时、"+QUESTIONS.length+" 道小测题、"+TERMS.length+" 个术语闪卡、"+DIALOGUES.length+" 组日常英文对话。先适应、保 GPA，再在 11 年级发力。</p>"+
+  "<div class='row'><button class='btn' onclick=\"go('lessons')\">继续学习</button><button class='btn ghost' onclick=\"go('quiz')\">来一组小测</button><button class='btn ghost' onclick=\"go('plan')\">适应期计划</button></div></div>";
+  h+="<div class='grid'>"+
+  "<div class='card'><div class='small'>总进度</div><div class='stat'>"+totalPct+"%</div>"+bar(totalPct)+"<div class='small'>课时 "+done+"/"+LESSONS.length+" · 术语掌握 "+mastered+"/"+TERMS.length+" · 清单 "+planDone+"/"+planTotal+"</div></div>"+
+  "<div class='card'><div class='small'>最近小测</div>"+(last?"<div class='stat'>"+last.score+" / "+last.total+"</div><p class='small'>"+esc(last.label)+" · "+new Date(last.at).toLocaleString()+"</p>":"<p>还没做过小测，先来 10 题摸底。</p>")+"<button class='btn sm' onclick=\"go('quiz')\">去小测</button></div>"+
+  "<div class='card'><div class='small'>错题本</div><div class='stat'>"+wrongN+" 题</div><p class='small'>错题会留在这里，重做答对自动移除。</p><button class='btn sm ghost' onclick='startWrongQuiz()'>重做错题</button></div>"+
+  "<div class='card'><div class='small'>云同步</div><p>"+esc(S.sync.code?"已连接":"未连接（本地保存中）")+"</p><p class='small' id='syncStatus'>"+esc(S.sync.status||"")+"</p><button class='btn sm gray' onclick=\"go('progress')\">同步设置</button></div></div>";
+  h+="<h3>你的 10 年级切入路线</h3><div class='grid2'>"+
+  "<div class='card'><h4>数学：Algebra II（冲 Honors）</h4><p>圆、二次函数、三角比已学完，缺 f(x) 记号、英文术语、log 与单位圆。路线：10 年级 Algebra II → 11 年级 Pre-Calculus → 12 年级 AP Calculus。开学争取 placement test，别被塞回 Geometry 重修。</p><button class='btn sm' onclick=\"filterLessons('Math')\">补数学课时</button></div>"+
+  "<div class='card'><h4>弱项补法：EN / Biology / Arts / PE / IT</h4><p>EN 爬坡练 essay 与阅读；Biology 先背术语；Arts 选摄影数字媒体；PE 看参与度；IT 从 Python 补 Java。每一项都有对应课时与计划清单。</p><button class='btn sm' onclick=\"go('plan')\">看适应计划</button></div></div>";
+  h+="<h3>9–12 年级全景</h3><table><tr><th>年级</th><th>英文</th><th>重点</th><th>典型课程</th></tr>"+
+  "<tr><td>9</td><td>Freshman</td><td>适应走班打基础</td><td>English 9、Algebra I/Geometry、Biology、World History</td></tr>"+
+  "<tr><td>10</td><td>Sophomore</td><td><b>你的切入点：适应+保 GPA</b></td><td>English 10、Algebra II、Chemistry、Japanese 1、选修</td></tr>"+
+  "<tr><td>11</td><td>Junior</td><td>最重要一年，AP+SAT</td><td>American Literature、Pre-Calculus、AP Physics 1、U.S. History</td></tr>"+
+  "<tr><td>12</td><td>Senior</td><td>秋申请、春定校</td><td>AP Calculus、Government/Economics、AP 选修</td></tr></table>";
+  var nextItems=[];PLAN.forEach(function(g){g[1].forEach(function(it){if(!S.checklist[it]&&nextItems.length<5)nextItems.push(it);});});
+  h+="<h3>学习清单（接下来）</h3>"+(nextItems.length?nextItems.map(function(it){return "<label class='check'><input type='checkbox' onchange=\"toggleCheck(this)\"><span>"+esc(it)+"</span></label>";}).join(""):"<p>清单全部完成。</p>")+"<button class='btn sm ghost' onclick=\"go('plan')\">查看完整适应计划</button>";
+  h+="<h3>各科掌握度（小测正确率）</h3><div class='grid'>";
+  Object.keys(subs).forEach(function(k){var st=subs[k];var p=st.total?pct(st.right,st.total):0;
+    h+="<div class='card'><div class='row between'><b>"+esc(k)+"</b><span class='small'>"+(st.total?st.right+"/"+st.total+" · "+p+"%":"未测")+"</span></div>"+bar(p)+"<button class='btn sm ghost' onclick=\"quickQuiz('"+k+"')\">测一组</button></div>";});
+  h+="</div>";
+  if(S.quizHistory.length){h+="<h3>小测历史（最近 5 次）</h3><table><tr><th>时间</th><th>组卷</th><th>成绩</th></tr>"+
+    S.quizHistory.slice(-5).reverse().map(function(r){return "<tr><td>"+new Date(r.at).toLocaleString()+"</td><td>"+esc(r.label)+"</td><td>"+r.score+"/"+r.total+"</td></tr>";}).join("")+"</table>";}
+  return h;
+};
+/* 课程 */
+var courseFilter={grade:"",subject:"",q:""};
+function filterLessons(subj){lessonFilter.subject=subj;go("lessons");}
+VIEWS.courses=function(){
+  var subjects=[];COURSES.forEach(function(c){if(subjects.indexOf(c[1])<0)subjects.push(c[1]);});
+  var h="<h2>课程全图</h2><p class='lead'>"+COURSES.length+" 门课程：适合年级、先修、难度、单元、作业考试、中国课程对照与对你的建议。各州各校开课与毕业要求不同，以目标学校 counselor 确认的为准。</p>";
+  h+="<div class='filters'><select id='cfGrade' onchange='courseFilter.grade=this.value;render()'><option value=''>全部年级</option>"+[9,10,11,12].map(function(g){return "<option value='"+g+"'"+(courseFilter.grade==g?" selected":"")+">"+g+" 年级</option>";}).join("")+"</select>"+
+  "<select id='cfSubj' onchange='courseFilter.subject=this.value;render()'><option value=''>全部学科</option>"+subjects.map(function(s){return "<option"+(courseFilter.subject===s?" selected":"")+">"+esc(s)+"</option>";}).join("")+"</select>"+
+  "<input type='search' placeholder='搜索课程名…' value='"+esc(courseFilter.q)+"' oninput='courseFilter.q=this.value;renderCourseList()'></div><div id='courseList'>"+courseListHTML()+"</div>";
+  return h;
+};
+function courseMatch(c){
+  if(courseFilter.subject&&c[1]!==courseFilter.subject)return false;
+  if(courseFilter.grade){var g=+courseFilter.grade;var parts=c[2].split("-").map(Number);var lo=parts[0],hi=parts[1]||parts[0];if(g<lo||g>hi)return false;}
+  if(courseFilter.q&&(c[0]+c[1]+c[6]).toLowerCase().indexOf(courseFilter.q.toLowerCase())<0)return false;
+  return true;
+}
+function courseListHTML(){
+  var list=COURSES.map(function(c,i){return[c,i];}).filter(function(x){return courseMatch(x[0]);});
+  if(!list.length)return "<div class='empty'>没有符合条件的课程，换个筛选试试。</div>";
+  return "<p class='small'>共 "+list.length+" 门</p><div class='grid'>"+list.map(function(x){var c=x[0],i=x[1];
+    return "<div class='card'><span class='tag'>"+esc(c[1])+"</span><span class='tag g'>"+esc(c[2])+" 年级</span><span class='tag g'>"+esc(c[3])+"</span>"+
+    "<h4>"+esc(c[0])+"</h4><div class='diff' aria-label='难度 "+c[5]+"'>"+Array(c[5]+1).join("●")+Array(6-c[5]).join("○")+"</div>"+
+    "<p class='small'>先修："+esc(c[4])+"</p><p>"+esc(c[9])+"</p>"+
+    "<div class='row'><button class='btn sm' onclick='courseDetail("+i+")'>详情</button>"+
+    "<button class='btn sm gray' onclick='toggleCourseFav("+i+")'>"+(S.courseFav[i]?"★ 已收藏":"☆ 收藏")+"</button></div></div>";}).join("")+"</div>";
+}
+function renderCourseList(){var el=document.getElementById("courseList");if(el)el.innerHTML=courseListHTML();}
+function toggleCourseFav(i){if(S.courseFav[i])delete S.courseFav[i];else S.courseFav[i]=1;save();render();}
+function courseDetail(i){var c=COURSES[i];
+  openModal("<span class='tag'>"+esc(c[1])+"</span><span class='tag g'>"+esc(c[2])+" 年级</span><span class='tag g'>"+esc(c[3])+"</span><h3 style='margin-top:4px'>"+esc(c[0])+"</h3>"+
+  "<div class='kv'><b>先修</b><span>"+esc(c[4])+"</span><b>难度</b><span>"+c[5]+" / 5</span><b>主要单元</b><span>"+esc(c[6])+"</span><b>作业与考试</b><span>"+esc(c[7])+"</span><b>中国课程对照</b><span>"+esc(c[8])+"</span><b>对你的建议</b><span>"+esc(c[9])+"</span></div>"+
+  "<div class='row'><button class='btn' onclick=\"closeModal();filterLessons('"+esc(c[1])+"')\">看相关课时</button><button class='btn gray' onclick='closeModal()'>关闭</button></div>");
+}
+/* 课时 */
+var lessonFilter={subject:"",q:"",onlyUndone:false};
+VIEWS.lessons=function(){
+  var subjects=[];LESSONS.forEach(function(l){if(subjects.indexOf(l[1])<0)subjects.push(l[1]);});
+  var done=Object.keys(S.doneLessons).length;
+  var h="<h2>边学边练</h2><p class='lead'>"+LESSONS.length+" 个主题课时：概念、例题、易错点、英文术语。学完点「标记学完」，再去小测验证。已学 "+done+" / "+LESSONS.length+"。</p>"+bar(pct(done,LESSONS.length));
+  h+="<div class='filters'><select onchange='lessonFilter.subject=this.value;render()'><option value=''>全部学科</option>"+subjects.map(function(s){return "<option"+(lessonFilter.subject===s?" selected":"")+">"+esc(s)+"</option>";}).join("")+"</select>"+
+  "<input type='search' placeholder='搜索课时…' value='"+esc(lessonFilter.q)+"' oninput='lessonFilter.q=this.value;renderLessonList()'>"+
+  "<label class='check' style='margin:0'><input type='checkbox' "+(lessonFilter.onlyUndone?"checked":"")+" onchange='lessonFilter.onlyUndone=this.checked;render()'><span>只看未学</span></label></div><div id='lessonList'>"+lessonListHTML()+"</div>";
+  return h;
+};
+function lessonListHTML(){
+  var list=LESSONS.map(function(l,i){return[l,i];}).filter(function(x){
+    if(lessonFilter.subject&&x[0][1]!==lessonFilter.subject)return false;
+    if(lessonFilter.onlyUndone&&S.doneLessons[x[1]])return false;
+    if(lessonFilter.q&&(x[0][0]+x[0][2]).toLowerCase().indexOf(lessonFilter.q.toLowerCase())<0)return false;
+    return true;});
+  if(!list.length)return "<div class='empty'>没有符合条件的课时。</div>";
+  return "<p class='small'>共 "+list.length+" 个</p>"+list.map(function(x){var l=x[0],i=x[1];var done=S.doneLessons[i];
+    return "<details "+(done?"":"")+"><summary><span class='tag'>"+esc(l[1])+"</span>"+esc(l[0])+(done?" <span class='tag gr'>已学</span>":"")+"</summary>"+
+    "<p><b>概念：</b>"+esc(l[2])+"</p><p><b>例题：</b>"+esc(l[3])+"</p><p><b>易错点：</b>"+esc(l[4])+"</p><p class='small'><b>术语：</b>"+esc(l[5])+"</p>"+
+    "<div class='row'><button class='btn sm "+(done?"gray":"")+"' onclick='toggleLesson("+i+")'>"+(done?"取消标记":"标记学完")+"</button>"+
+    "<button class='btn sm ghost' onclick=\"quickQuiz('"+esc(quizSubjectFor(l[1]))+"')\">练一组小测</button></div></details>";}).join("");
+}
+function quizSubjectFor(s){var map={"Arts/PE":"Common Sense","US System":"US System"};return map[s]||s;}
+function renderLessonList(){var el=document.getElementById("lessonList");if(el)el.innerHTML=lessonListHTML();}
+function toggleLesson(i){if(S.doneLessons[i])delete S.doneLessons[i];else{S.doneLessons[i]=Date.now();toast("已标记学完");}save();render();}
+/* 小测 */
+var quiz=null;
+function shuffledIdx(n){var a=[];for(var i=0;i<n;i++)a.push(i);for(var j=n-1;j>0;j--){var k=Math.floor(Math.random()*(j+1));var t=a[j];a[j]=a[k];a[k]=t;}return a;}
+function startQuiz(subject,diff,count,label){
+  var pool=QUESTIONS.map(function(q,i){return i;}).filter(function(i){
+    if(subject&&QUESTIONS[i][0]!==subject)return false;
+    if(diff&&QUESTIONS[i][1]!==+diff)return false;return true;});
+  if(!pool.length){toast("这个组合没有题，换个筛选");return;}
+  var order=shuffledIdx(pool.length).map(function(k){return pool[k];}).slice(0,count);
+  quiz={list:order,idx:0,correct:0,selected:-1,label:label||((subject||"混合")+" · "+order.length+" 题"),done:false};
+  page="quiz";render();window.scrollTo(0,0);
+}
+function quickQuiz(subject){startQuiz(subject,0,10,subject+" 练习 10 题");}
+function startWrongQuiz(){
+  var ids=Object.keys(S.wrong).map(Number).filter(function(i){return QUESTIONS[i];});
+  if(!ids.length){toast("错题本是空的，先做一组小测");go("quiz");return;}
+  quiz={list:ids,idx:0,correct:0,selected:-1,label:"错题重做 "+ids.length+" 题",done:false};
+  page="quiz";render();window.scrollTo(0,0);
+}
+function optionsFor(qid){
+  var q=QUESTIONS[qid];var pos=qid%4;var opts=[];var wi=0;
+  for(var i=0;i<4;i++){if(i===pos)opts.push(q[3]);else opts.push(q[4][wi++]);}
+  return{opts:opts,answer:pos};
+}
+VIEWS.quiz=function(){
+  var subjects=[];QUESTIONS.forEach(function(q){if(subjects.indexOf(q[0])<0)subjects.push(q[0]);});
+  var h="<h2>小测</h2><p class='lead'>题库 "+QUESTIONS.length+" 题，覆盖数学、物理、生物、化学、英语、历史、计算机、日语、美国体系、常识与日常英文。即时判分带解析，错题自动进错题本。</p>";
+  if(!quiz||quiz.done){
+    if(quiz&&quiz.done){
+      h+="<div class='card' style='text-align:center'><div class='small'>"+esc(quiz.label)+" 完成</div><div class='stat' style='font-size:44px'>"+quiz.correct+" / "+quiz.list.length+"</div>"+
+      "<p>"+(quiz.correct===quiz.list.length?"全对，稳。":quiz.correct>=quiz.list.length*0.7?"不错，错题已进错题本，复习一下。":"别灰心，看解析+错题重做，进步最快。")+"</p>"+
+      "<div class='row' style='justify-content:center'><button class='btn' onclick='quiz=null;render()'>再组一组</button><button class='btn ghost' onclick='startWrongQuiz()'>重做错题（"+Object.keys(S.wrong).length+"）</button></div></div>";
+    }
+    h+="<div class='card'><h4>组卷</h4><div class='filters' style='margin:8px 0'>"+
+    "<select id='qSubj'><option value=''>混合全部学科</option>"+subjects.map(function(s){return "<option>"+esc(s)+"</option>";}).join("")+"</select>"+
+    "<select id='qDiff'><option value='0'>全部难度</option><option value='1'>基础</option><option value='2'>进阶</option><option value='3'>挑战</option></select>"+
+    "<select id='qCount'><option>5</option><option selected>10</option><option>20</option><option>30</option></select>"+
+    "<button class='btn' onclick=\"startQuiz(document.getElementById('qSubj').value,+document.getElementById('qDiff').value,+document.getElementById('qCount').value)\">开始</button></div>"+
+    "<div class='row'><button class='btn ghost' onclick='startWrongQuiz()'>错题重做（"+Object.keys(S.wrong).length+" 题）</button>"+
+    "<button class='btn gray' onclick=\"startQuiz('',0,20,'混合摸底 20 题')\">混合摸底 20 题</button></div></div>";
+    if(S.quizHistory.length)h+="<h3>成绩历史</h3><table><tr><th>时间</th><th>组卷</th><th>成绩</th></tr>"+
+      S.quizHistory.slice(-10).reverse().map(function(r){return "<tr><td>"+new Date(r.at).toLocaleString()+"</td><td>"+esc(r.label)+"</td><td>"+r.score+"/"+r.total+"</td></tr>";}).join("")+"</table>";
+    var wrongIds=Object.keys(S.wrong).map(Number);
+    if(wrongIds.length)h+="<h3>错题本</h3>"+wrongIds.map(function(i){var q=QUESTIONS[i];return "<details><summary><span class='tag'>"+esc(q[0])+"</span>"+esc(q[2])+"</summary><p><b>正确答案：</b>"+esc(q[3])+"</p><p class='small'>"+esc(q[5])+"（错过 "+S.wrong[i]+" 次）</p></details>";}).join("");
+    return h;
+  }
+  var qid=quiz.list[quiz.idx];var q=QUESTIONS[qid];var o=optionsFor(qid);
+  h+="<div class='card'><div class='row between'><span class='tag'>"+esc(q[0])+"</span><span class='small'>第 "+(quiz.idx+1)+" / "+quiz.list.length+" 题 · 已对 "+quiz.correct+"</span></div>"+bar(pct(quiz.idx,quiz.list.length));
+  h+="<h3 style='margin-top:8px'>"+esc(q[2])+"</h3>";
+  o.opts.forEach(function(opt,i){
+    var cls="opt";
+    if(quiz.selected>=0){if(i===o.answer)cls+=" right";else if(i===quiz.selected)cls+=" wrong";}
+    h+="<button class='"+cls+"' "+(quiz.selected>=0?"disabled":"")+" onclick='answerQuiz("+i+")'>"+"ABCD"[i]+". "+esc(opt)+"</button>";
+  });
+  if(quiz.selected>=0){
+    var right=quiz.selected===o.answer;
+    h+="<div class='feedback "+(right?"ok":"bad")+"'><b>"+(right?"答对了":"答错了，正确答案是 "+"ABCD"[o.answer])+"</b><br>"+esc(q[5])+"</div>"+
+    "<button class='btn' onclick='nextQuiz()'>"+(quiz.idx+1>=quiz.list.length?"看成绩":"下一题")+"</button>";
+  }
+  h+="</div><p class='small' style='margin-top:10px'><button class='btn sm gray' onclick='quiz=null;render()'>放弃本组</button></p>";
+  return h;
+};
+function answerQuiz(i){
+  if(!quiz||quiz.selected>=0)return;
+  quiz.selected=i;var qid=quiz.list[quiz.idx];var q=QUESTIONS[qid];var o=optionsFor(qid);
+  var right=i===o.answer;
+  if(right){quiz.correct++;if(S.wrong[qid])delete S.wrong[qid];}
+  else S.wrong[qid]=(S.wrong[qid]||0)+1;
+  var st=S.stats[q[0]]||{right:0,total:0};st.total++;if(right)st.right++;S.stats[q[0]]=st;
+  save();render();
+}
+function nextQuiz(){
+  if(quiz.idx+1>=quiz.list.length){
+    quiz.done=true;
+    S.quizHistory.push({at:Date.now(),label:quiz.label,score:quiz.correct,total:quiz.list.length});
+    if(S.quizHistory.length>100)S.quizHistory=S.quizHistory.slice(-100);
+    save();
+  }else{quiz.idx++;quiz.selected=-1;}
+  render();window.scrollTo(0,0);
+}
+/* 体系 / 常识 */
+function cardsView(title,lead,cards){
+  return "<h2>"+title+"</h2><p class='lead'>"+lead+"</p><div class='grid2'>"+
+  cards.map(function(c){return "<div class='card'><h4>"+esc(c[0])+"</h4><p>"+esc(c[1])+"</p></div>";}).join("")+"</div>";
+}
+VIEWS.system=function(){return cardsView("美国知识体系","学分、GPA、AP、选课车道、大学申请——先把规则搞懂，再谈努力方向。",SYSTEM_CARDS)+
+"<h3>先修链一览</h3><table><tr><th>学科</th><th>链条</th></tr>"+
+"<tr><td>Math</td><td>Algebra I → Geometry → Algebra II → Pre-Calculus → AP Calculus / AP Statistics</td></tr>"+
+"<tr><td>Science</td><td>Biology → Chemistry → Physics → AP 各科</td></tr>"+
+"<tr><td>History</td><td>World History → U.S. History → Government + Economics</td></tr>"+
+"<tr><td>English</td><td>English 9 → 10 → 11 American Lit → 12 British Lit / AP Lang / AP Lit</td></tr>"+
+"<tr><td>Language</td><td>Japanese 1 → 2 → 3 → 4 / AP Japanese（西班牙语、法语、中文同理）</td></tr></table>";};
+VIEWS.common=function(){return cardsView("美国常识","学校生活、地理政府、节日、英制单位、安全与社交——准确实用，不过度刻板。",COMMON_CARDS);};
+/* 日常英文 */
+VIEWS.english=function(){
+  var practiced=Object.keys(S.practiced).length;
+  var h="<h2>日常英文</h2><p class='lead'>"+DIALOGUES.length+" 组场景对话：课堂、邮件、小组、食堂、交朋友、看病购物……读完点「练过了」。已练 "+practiced+" / "+DIALOGUES.length+"。</p>"+bar(pct(practiced,DIALOGUES.length));
+  h+=DIALOGUES.map(function(d,i){
+    var lines="";for(var k=2;k<d.length-1;k++)lines+="<p><span class='en'>"+esc(d[k][0])+"</span><br><span class='cn'>"+esc(d[k][1])+"</span></p>";
+    return "<details><summary>"+esc(d[0])+" <span class='small'>"+esc(d[1])+"</span>"+(S.practiced[i]?" <span class='tag gr'>练过了</span>":"")+"</summary>"+
+    "<div class='dlg'>"+lines+"</div><p class='small'><b>练习：</b>"+esc(d[d.length-1])+"</p>"+
+    "<button class='btn sm "+(S.practiced[i]?"gray":"")+"' onclick='togglePracticed("+i+")'>"+(S.practiced[i]?"取消标记":"练过了")+"</button></details>";
+  }).join("");
+  return h;
+};
+function togglePracticed(i){if(S.practiced[i])delete S.practiced[i];else S.practiced[i]=Date.now();save();render();}
+/* 闪卡 */
+var cardFilter={cat:"",q:"",onlyFav:false};
+var cardList=[],cardIdx=0,cardFlipped=false;
+VIEWS.cards=function(){
+  var cats=Object.keys(TERM_DATA);
+  var mastered=Object.keys(S.mastered).length;
+  var h="<h2>术语闪卡</h2><p class='lead'>"+TERMS.length+" 个英中术语，点卡片翻面。收藏难词，掌握后标记。已掌握 "+mastered+" / "+TERMS.length+"。</p>"+bar(pct(mastered,TERMS.length));
+  h+="<div class='filters'><select onchange='cardFilter.cat=this.value;cardIdx=0;render()'><option value=''>全部类别</option>"+cats.map(function(c){return "<option"+(cardFilter.cat===c?" selected":"")+">"+esc(c)+"</option>";}).join("")+"</select>"+
+  "<input type='search' placeholder='搜索术语…' value='"+esc(cardFilter.q)+"' oninput='cardFilter.q=this.value;cardIdx=0;initCards()'>"+
+  "<label class='check' style='margin:0'><input type='checkbox' "+(cardFilter.onlyFav?"checked":"")+" onchange='cardFilter.onlyFav=this.checked;cardIdx=0;render()'><span>只看收藏</span></label></div><div id='cardArea'></div>";
+  return h;
+};
+function initCards(){
+  cardList=TERMS.map(function(t,i){return[t,i];}).filter(function(x){
+    if(cardFilter.cat&&x[0].cat!==cardFilter.cat)return false;
+    if(cardFilter.onlyFav&&!S.favTerms[x[1]])return false;
+    if(cardFilter.q&&(x[0].en+x[0].zh).toLowerCase().indexOf(cardFilter.q.toLowerCase())<0)return false;
+    return true;});
+  if(cardIdx>=cardList.length)cardIdx=0;
+  cardFlipped=false;drawCard();
+}
+function drawCard(){
+  var el=document.getElementById("cardArea");if(!el)return;
+  if(!cardList.length){el.innerHTML="<div class='empty'>没有符合条件的术语，换个筛选或先去收藏几个。</div>";return;}
+  var x=cardList[cardIdx];var t=x[0],i=x[1];
+  el.innerHTML="<p class='small' style='text-align:center'>"+(cardIdx+1)+" / "+cardList.length+" · "+esc(t.cat)+(S.mastered[i]?" · 已掌握":"")+"</p>"+
+  "<div class='flash"+(cardFlipped?" flip":"")+"' id='flash' onclick='flipCard()' role='button' tabindex='0' aria-label='翻卡' onkeydown=\"if(event.key==='Enter'||event.key===' '){event.preventDefault();flipCard();}\"><div class='flashin'>"+
+  "<div class='face'><div class='word'>"+esc(t.en)+"</div><p class='small'>点卡片看中文</p></div>"+
+  "<div class='face back'><div class='zh'>"+esc(t.zh)+"</div><p class='small'>"+esc(t.en)+"</p></div></div></div>"+
+  "<div class='row' style='justify-content:center'><button class='btn gray' onclick='moveCard(-1)'>← 上一张</button>"+
+  "<button class='btn ghost' onclick='toggleFavTerm("+i+")'>"+(S.favTerms[i]?"★ 已收藏":"☆ 收藏")+"</button>"+
+  "<button class='btn' onclick='toggleMastered("+i+")'>"+(S.mastered[i]?"取消掌握":"标记掌握")+"</button>"+
+  "<button class='btn gray' onclick='moveCard(1)'>下一张 →</button>"+
+  "<button class='btn gray' onclick='shuffleCards()'>随机一张</button></div>";
+}
+function flipCard(){cardFlipped=!cardFlipped;var f=document.getElementById("flash");if(f)f.classList.toggle("flip",cardFlipped);}
+function moveCard(d){cardIdx=(cardIdx+d+cardList.length)%cardList.length;cardFlipped=false;drawCard();}
+function shuffleCards(){cardIdx=Math.floor(Math.random()*cardList.length);cardFlipped=false;drawCard();}
+function toggleFavTerm(i){if(S.favTerms[i])delete S.favTerms[i];else S.favTerms[i]=1;save();drawCard();}
+function toggleMastered(i){if(S.mastered[i])delete S.mastered[i];else{S.mastered[i]=Date.now();toast("已标记掌握");}save();drawCard();}
+/* 适应计划 */
+VIEWS.plan=function(){
+  var total=0,done=0;PLAN.forEach(function(g){g[1].forEach(function(it){total++;if(S.checklist[it])done++;});});
+  var h="<h2>适应期计划</h2><p class='lead'>出发前 → 第一周 → 第一学期 → 三年路线。勾选会保存并同步。已完成 "+done+" / "+total+"。</p>"+bar(pct(done,total));
+  h+="<div class='notice'>针对你的弱项：EN 爬坡（essay+阅读）、Biology 背术语、Arts 选摄影数字媒体、PE 看参与度、IT 补 Java——都排进了下面清单。跟不上是正常流程，10 年级就是用来适应的。</div>";
+  PLAN.forEach(function(g){
+    h+="<h3>"+esc(g[0])+"</h3>"+g[1].map(function(it){
+      return "<label class='check"+(S.checklist[it]?" done":"")+"'><input type='checkbox' "+(S.checklist[it]?"checked":"")+" onchange=\"toggleCheck(this)\"><span>"+esc(it)+"</span></label>";
+    }).join("");
+  });
+  return h;
+};
+function toggleCheck(el){
+  var it=el.parentNode.querySelector("span").textContent;
+  if(el.checked)S.checklist[it]=Date.now();else delete S.checklist[it];
+  save();render();
+}
+/* 进度与同步 */
+VIEWS.progress=function(){
+  var done=Object.keys(S.doneLessons).length,mastered=Object.keys(S.mastered).length;
+  var h="<h2>进度与同步</h2><p class='lead'>进度先存本机浏览器（localStorage），没网也能学。连接云同步后，换设备输入同一同步码即可恢复。</p>";
+  h+="<div class='grid'><div class='card'><div class='small'>课时已学</div><div class='stat'>"+done+"/"+LESSONS.length+"</div></div>"+
+  "<div class='card'><div class='small'>术语掌握</div><div class='stat'>"+mastered+"/"+TERMS.length+"</div></div>"+
+  "<div class='card'><div class='small'>小测次数</div><div class='stat'>"+S.quizHistory.length+"</div></div>"+
+  "<div class='card'><div class='small'>错题</div><div class='stat'>"+Object.keys(S.wrong).length+"</div></div></div>";
+  h+="<h3>云同步</h3><div class='card'>";
+  if(S.sync.code){
+    h+="<p><b>同步码</b>（密钥，不要分享给任何人）：</p><p style='word-break:break-all;background:var(--soft2);padding:10px 12px;border-radius:10px;font-family:monospace'>"+esc(S.sync.code)+"</p>"+
+    "<p class='small'>状态：<span id='syncStatus'>"+esc(S.sync.status||"")+"</span><br>上次同步："+(S.sync.lastSyncAt?new Date(S.sync.lastSyncAt).toLocaleString():"尚未")+" · 云端版本 v"+S.sync.version+"</p>"+
+    "<div class='row'><button class='btn' onclick='copySyncCode()'>复制同步码</button>"+
+    "<button class='btn ghost' onclick='pullSync(true)'>立即同步（先拉取）</button>"+
+    "<button class='btn ghost' onclick='pushSync(true)'>推送本地进度</button>"+
+    "<button class='btn gray' onclick='disconnectSync()'>断开同步</button></div>";
+  }else{
+    h+="<p>还没连接云同步。创建同步码后，在另一台设备输入同一码就能同步进度。没有账号密码，不收集姓名邮箱。</p>"+
+    "<p class='small'>状态：<span id='syncStatus'>"+esc(S.sync.status||"未连接")+"</span></p>"+
+    "<div class='row'><button class='btn' onclick='createSync()'>创建同步码</button></div>"+
+    "<h4 style='margin-top:18px'>已有同步码？</h4><div class='filters'><input type='text' id='syncCodeInput' placeholder='输入同步码' autocomplete='off'>"+
+    "<button class='btn ghost' onclick='connectSync()'>连接并同步</button></div>";
+  }
+  h+="<p class='small' style='margin-top:12px'>同步失败不会影响学习：本地进度照常保存，联网后点立即同步重试。本地与云端都有更新时会弹窗让你选，不会静默覆盖。</p></div>";
+  h+="<h3>备份与重置</h3><div class='card'><div class='row'>"+
+  "<button class='btn ghost' onclick='exportProgress()'>导出进度 JSON</button>"+
+  "<label class='btn gray' style='display:inline-flex;align-items:center'>导入进度 JSON<input type='file' accept='application/json,.json' style='display:none' onchange='importProgress(this)'></label>"+
+  "<button class='btn gray' onclick='confirmReset()'>重置全部进度</button></div>"+
+  "<p class='small'>导出文件不含同步码。导入会覆盖当前本地进度（同步连接保留）。</p></div>";
+  return h;
+};
+function exportProgress(){
+  var blob=new Blob([JSON.stringify(progressData(),null,2)],{type:"application/json"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="us-high-school-progress-"+new Date().toISOString().slice(0,10)+".json";
+  document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+  toast("进度已导出");
+}
+function importProgress(input){
+  var f=input.files&&input.files[0];if(!f)return;
+  var r=new FileReader();
+  r.onload=function(){try{var d=JSON.parse(r.result);if(!validData(d)){toast("导入失败：文件格式不对");return;}
+    applyData(d);toast("导入成功");}catch(e){toast("导入失败：不是有效的 JSON");}};
+  r.readAsText(f);input.value="";
+}
+function confirmReset(){
+  openModal("<h3>重置全部进度？</h3><p>课时、错题、小测历史、收藏、清单都会清空，同步连接也会断开。此操作不能撤销，建议先导出备份。</p>"+
+  "<div class='row'><button class='btn' onclick='doReset()'>确认重置</button><button class='btn gray' onclick='closeModal()'>取消</button></div>");
+}
+function doReset(){S=defaultState();save(true);closeModal();toast("进度已重置");render();}
+/* 全站搜索 */
+function globalSearch(){
+  var q=document.getElementById("globalSearch").value.trim().toLowerCase();
+  if(!q){toast("输入关键词再搜索");return;}
+  var html="<h2>搜索："+esc(q)+"</h2>";
+  var cs=COURSES.map(function(c,i){return[c,i];}).filter(function(x){return(x[0][0]+x[0][1]+x[0][6]).toLowerCase().indexOf(q)>=0;});
+  var ls=LESSONS.map(function(l,i){return[l,i];}).filter(function(x){return(x[0][0]+x[0][2]+x[0][5]).toLowerCase().indexOf(q)>=0;});
+  var ts=TERMS.filter(function(t){return(t.en+t.zh).toLowerCase().indexOf(q)>=0;});
+  var ds=DIALOGUES.map(function(d,i){return[d,i];}).filter(function(x){return JSON.stringify(x[0]).toLowerCase().indexOf(q)>=0;});
+  if(!cs.length&&!ls.length&&!ts.length&&!ds.length)html+="<div class='empty'>没搜到「"+esc(q)+"」，换个词试试，比如 momentum、essay、线粒体。</div>";
+  if(cs.length)html+="<h3>课程（"+cs.length+"）</h3><div class='grid'>"+cs.map(function(x){return "<div class='card'><span class='tag'>"+esc(x[0][1])+"</span><h4>"+esc(x[0][0])+"</h4><button class='btn sm' onclick='courseDetail("+x[1]+")'>详情</button></div>";}).join("")+"</div>";
+  if(ls.length)html+="<h3>课时（"+ls.length+"）</h3>"+ls.map(function(x){return "<div class='card' style='margin-bottom:10px'><span class='tag'>"+esc(x[0][1])+"</span><b>"+esc(x[0][0])+"</b><p class='small'>"+esc(x[0][2])+"</p></div>";}).join("");
+  if(ts.length)html+="<h3>术语（"+ts.length+"）</h3><div class='grid'>"+ts.slice(0,30).map(function(t){return "<div class='card'><b>"+esc(t.en)+"</b><p>"+esc(t.zh)+"</p><span class='tag g'>"+esc(t.cat)+"</span></div>";}).join("")+"</div>";
+  if(ds.length)html+="<h3>日常英文场景（"+ds.length+"）</h3>"+ds.map(function(x){return "<div class='card' style='margin-bottom:10px'><b>"+esc(x[0][0])+"</b><p class='small'>"+esc(x[0][1])+"</p><button class='btn sm ghost' onclick=\"go('english')\">去练习</button></div>";}).join("");
+  page="search";renderNav();document.getElementById("main").innerHTML=html;window.scrollTo(0,0);
+}
+document.getElementById("globalSearchBtn").addEventListener("click",globalSearch);
+document.getElementById("globalSearch").addEventListener("keydown",function(e){if(e.key==="Enter")globalSearch();});
+/* 启动：hash 路由 + 打开时尝试拉取云端 */
+var startPage=(location.hash||"").replace("#","");
+if(PAGES.some(function(p){return p[0]===startPage;}))page=startPage;
+render();
+if(S.sync.code)setTimeout(function(){pullSync(false);},600);
+</script>
+</body>
+</html>
