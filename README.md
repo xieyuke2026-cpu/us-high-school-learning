@@ -20,7 +20,7 @@
 - 前端：单个自包含 `index.html`（无 CDN / 字体 / 图片依赖），GitHub Pages 托管
 - 进度：local-first 存浏览器 `localStorage`，支持导出 / 导入 JSON
 - 云同步后端：`backend/worker.js`，Cloudflare Worker + D1；不用注册账号，用同步码跨设备同步进度，服务端只存同步码的 SHA-256 哈希
-- 防缓存：版本号（当前 v1.1.0）+ `version.json` 版本检查更新横幅 + `sw.js` 网络优先 Service Worker；每次发版同步顶版 `APP_VERSION` / `version.json` / SW 缓存名
+- 防缓存：版本号（当前 v1.1.1）+ `version.json` 版本检查更新横幅 + `sw.js` 网络优先 Service Worker；每次发版同步顶版 `APP_VERSION` / `version.json` / SW 缓存名
 
 各州与各学校毕业要求不同，站内为常见版本，选课前请与学校 counselor 核对。
 

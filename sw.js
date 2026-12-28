@@ -1,7 +1,7 @@
 // US High School Learning service worker
 // Network-first: always try fresh content, cache only as offline fallback.
 // Bump CACHE together with APP_VERSION in index.html and version.json on every release.
-const CACHE = 'ushs-v1.1.0';
+const CACHE = 'ushs-v1.1.1';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
